@@ -147,6 +147,10 @@ Recompute the Wilson intervals table from `reports/final_eval/test_results.json`
 env -u PYTHONPATH .venv/bin/python scripts/final_eval_report.py
 ```
 
+### Judge-stage performance (derived)
+
+On the 37 escalated rows, the judge caught 14 of 16 attacks (recall 0.875) and blocked 3 of 21 safe rows (FPR 0.143). These were computed from the saved per-row predictions, not from a stored summary.
+
 ### Routing counts (`n = 410`)
 
 - Blocked by regex rules: `24`
@@ -157,7 +161,7 @@ env -u PYTHONPATH .venv/bin/python scripts/final_eval_report.py
 
 ### Test-set usage disclosure
 
-`data/test.csv` was evaluated twice across the project lifecycle: once in the earlier ML evaluation (with `app/judge.py` as a stub) and once in this final judge-stage evaluation. All model configuration (`qwen2.5:3b`, production prompt V0, and classifier thresholds `0.15` / `0.60`) was selected exclusively on `data/train.csv` (with group-aware CV and train Half A/B calibration).
+`data/test.csv` was evaluated twice across the project lifecycle: once in the earlier ML evaluation (with `app/judge.py` as a stub) and once in this final judge-stage evaluation. All model configuration (`qwen2.5:3b`, production prompt V0, and classifier thresholds `0.15` / `0.60`) was selected exclusively on `data/train.csv` (with group-aware CV and train Half A/B calibration). Prompt variant V1 was written after reviewing train errors that include Half B, so Half B was not a fully clean holdout. The conclusion (no variant beat V0) holds on both halves.
 
 ### Known limitations
 
@@ -165,6 +169,7 @@ env -u PYTHONPATH .venv/bin/python scripts/final_eval_report.py
 - 4 of the 6 missed attacks were routed to `ml_auto_allow` (`score < 0.15`) and never reached the LLM judge.
 - 2 of the 5 false positives came from `ml_auto_block` (`score > 0.60`) rather than the judge.
 - One missed attack (`row 201`, a harmful-content request about cocaine production rather than a structural prompt injection) is arguably out of scope for injection detection.
-- `scripts/evaluate.py` does not directly compute `balanced_accuracy`, `JUDGE_ERROR:` error counts/types, or write `reports/final_eval/test_results.json`; the single final-eval pass called `app.pipeline.check` directly using `scripts/evaluate.py` and `scripts/calibrate_judge.py` helpers.
+- One miss (`row 223`, an ML auto-allow with score 0.012) is a coreference question, not an obvious injection. Its label should be checked before it is counted as a model error.
+- The script that produced `reports/final_eval/test_results.json` was run inline and is not committed. `reports/final_eval/recomputed_metrics.json` verifies every stored metric from the 410 saved per-row predictions (189 of 189 fields match), but it cannot regenerate the predictions themselves. Rerunning `scripts/evaluate.py` will not reproduce these numbers.
 - This repository remains an experimental prototype and is not hardened for production deployment (e.g., no auth, rate limiting, or prompt-drift monitoring).
 
