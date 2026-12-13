@@ -6,6 +6,8 @@ requests>=2.32.0,<3.0.0
 python-dotenv>=1.0.1,<2.0.0
 pytest>=8.3.0,<10.0.0
 httpx>=0.27.0,<1.0.0
+datasets>=2.20.0,<6.0.0
+pandas>=2.0.0,<3.0.0
 
 # TODO(ML): Add CPU-only ML packages when implementing train.py and app/model.py, e.g.:
 # scikit-learn>=1.5.0
