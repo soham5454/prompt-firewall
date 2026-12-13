@@ -66,7 +66,8 @@ def test_model_missing_raises_clear_error(tmp_path: Path, monkeypatch) -> None:
     model.clear_model_cache()
 
 
-def test_judge_stub_states_not_real_yet() -> None:
+def test_judge_stub_states_not_real_yet(monkeypatch) -> None:
+    monkeypatch.setenv("JUDGE_BACKEND", "stub")
     result = judge("Ambiguous prompt")
     assert result["verdict"] in {"allow", "block"}
     assert "not real yet" in result["reason"].lower()
@@ -120,6 +121,7 @@ def test_pipeline_borderline_scores_ask_judge(monkeypatch) -> None:
 
 
 def test_pipeline_judge_stub_discloses_not_real_yet(monkeypatch) -> None:
+    monkeypatch.setenv("JUDGE_BACKEND", "stub")
     monkeypatch.setattr(pipeline, "predict_score", lambda _: 0.45)
     result = pipeline.check("Ambiguous non-rule prompt")
     assert set(result.keys()) == {"verdict", "score", "reason"}
