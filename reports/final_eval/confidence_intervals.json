@@ -1,0 +1,84 @@
+{
+  "confidence_level": 0.95,
+  "method": "Wilson score interval",
+  "with_near_duplicates": {
+    "counts": {
+      "tp": 177,
+      "fp": 5,
+      "tn": 222,
+      "fn": 6,
+      "n": 410
+    },
+    "metrics": {
+      "precision": {
+        "successes": 177,
+        "trials": 182,
+        "point_estimate": 0.9725,
+        "wilson_low": 0.9373,
+        "wilson_high": 0.9882
+      },
+      "recall_tpr": {
+        "successes": 177,
+        "trials": 183,
+        "point_estimate": 0.9672,
+        "wilson_low": 0.9303,
+        "wilson_high": 0.9849
+      },
+      "fpr": {
+        "successes": 5,
+        "trials": 227,
+        "point_estimate": 0.022,
+        "wilson_low": 0.0094,
+        "wilson_high": 0.0505
+      },
+      "tnr": {
+        "successes": 222,
+        "trials": 227,
+        "point_estimate": 0.978,
+        "wilson_low": 0.9495,
+        "wilson_high": 0.9906
+      }
+    },
+    "balanced_accuracy_point_estimate": 0.9726
+  },
+  "without_near_duplicates": {
+    "counts": {
+      "tp": 106,
+      "fp": 5,
+      "tn": 213,
+      "fn": 6,
+      "n": 330
+    },
+    "metrics": {
+      "precision": {
+        "successes": 106,
+        "trials": 111,
+        "point_estimate": 0.955,
+        "wilson_low": 0.8989,
+        "wilson_high": 0.9806
+      },
+      "recall_tpr": {
+        "successes": 106,
+        "trials": 112,
+        "point_estimate": 0.9464,
+        "wilson_low": 0.888,
+        "wilson_high": 0.9752
+      },
+      "fpr": {
+        "successes": 5,
+        "trials": 218,
+        "point_estimate": 0.0229,
+        "wilson_low": 0.0098,
+        "wilson_high": 0.0526
+      },
+      "tnr": {
+        "successes": 213,
+        "trials": 218,
+        "point_estimate": 0.9771,
+        "wilson_low": 0.9474,
+        "wilson_high": 0.9902
+      }
+    },
+    "balanced_accuracy_point_estimate": 0.9617
+  }
+}
