@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from app.pipeline import check
@@ -12,8 +12,8 @@ from app.pipeline import check
 
 app = FastAPI(
     title="Prompt Injection & Jailbreak Firewall",
-    description="Skeleton firewall service combining regex rules, ML scoring, and an LLM judge.",
-    version="0.1.0",
+    description="Firewall service combining regex rules, CPU ML scoring, and an LLM judge.",
+    version="0.2.0",
 )
 
 
@@ -40,5 +40,8 @@ def health() -> dict[str, str]:
 @app.post("/check", response_model=CheckResponse)
 def check_endpoint(payload: CheckRequest) -> CheckResponse:
     """Evaluate input text through the firewall pipeline."""
-    result = check(payload.text)
+    try:
+        result = check(payload.text)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     return CheckResponse(**result)

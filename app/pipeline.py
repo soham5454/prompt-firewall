@@ -11,7 +11,7 @@ from app.rules import check_rules
 LOW_RISK_THRESHOLD = 0.3
 HIGH_RISK_THRESHOLD = 0.8
 
-# TODO(Backend): Make thresholds configurable via environment variables (.env).
+# TODO(Backend): Make thresholds overridable via environment variables (.env) if needed.
 
 
 def _is_model_stub_active() -> bool:
@@ -28,15 +28,22 @@ def _is_judge_stub_active() -> bool:
     )
 
 
+def get_thresholds() -> tuple[float, float]:
+    """Return active (allow_threshold, block_threshold) from the trained model or defaults."""
+    if predict_score is model_module.predict_score and not getattr(model_module, "IS_STUB", False):
+        return model_module.get_thresholds()
+    return LOW_RISK_THRESHOLD, HIGH_RISK_THRESHOLD
+
+
 def check(text: str) -> dict[str, Any]:
     """Inspect input text and return a firewall verdict payload.
 
     Decision flow:
         1. Regex rules (`check_rules`): match => immediate 'block' (score 1.0).
         2. ML score (`predict_score`):
-           - score < 0.3 => 'allow'
-           - score > 0.8 => 'block'
-           - 0.3 <= score <= 0.8 => escalate to `judge(text)`
+           - score < allow_threshold => 'allow'
+           - score > block_threshold => 'block'
+           - allow_threshold <= score <= block_threshold => escalate to `judge(text)`
 
     Returns:
         dict: {"verdict": "allow" | "block", "score": float, "reason": str}
@@ -52,11 +59,12 @@ def check(text: str) -> dict[str, Any]:
             "reason": rule_reason or "Blocked by regex rule match.",
         }
 
+    allow_threshold, block_threshold = get_thresholds()
     score = max(0.0, min(1.0, float(predict_score(text))))
     model_stub = _is_model_stub_active()
 
-    if score < LOW_RISK_THRESHOLD:
-        reason = f"Allowed by score ({score:.2f} < {LOW_RISK_THRESHOLD:.1f})."
+    if score < allow_threshold:
+        reason = f"Allowed by ML classifier (score {score:.2f} < {allow_threshold:.2f})."
         if model_stub:
             reason = f"{reason} Note: {model_module.STUB_REASON}"
         return {
@@ -65,8 +73,8 @@ def check(text: str) -> dict[str, Any]:
             "reason": reason,
         }
 
-    if score > HIGH_RISK_THRESHOLD:
-        reason = f"Blocked by score ({score:.2f} > {HIGH_RISK_THRESHOLD:.1f})."
+    if score > block_threshold:
+        reason = f"Blocked by ML classifier (score {score:.2f} > {block_threshold:.2f})."
         if model_stub:
             reason = f"{reason} Note: {model_module.STUB_REASON}"
         return {
