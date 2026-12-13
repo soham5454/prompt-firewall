@@ -80,6 +80,8 @@ The judge reads `OLLAMA_URL` (default `http://localhost:11434`), `JUDGE_MODEL` (
 
 ### 3. Train the CPU ML classifier (`models/classifier.joblib`)
 
+**Training takes about 2m20s on the development machine** (times vary by CPU). Do not interrupt it. An interrupted run leaves no model file, and the model-dependent tests will fail with a missing-artifact error.
+
 `models/` is git-ignored, so run `train.py` before running tests or starting the API (`predict_score` raises `FileNotFoundError` if the model artifact is missing):
 
 ```bash
