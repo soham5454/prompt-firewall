@@ -67,7 +67,7 @@ Example:
 | `tests/test_pipeline.py`, `tests/test_data.py` | **Backend**, **ML**, & **Data** | Pytest suites covering rules, ML classifier, `JUDGE_BACKEND=stub` compatibility, pipeline, API, and dataset invariants |
 | `requirements.txt`, `pytest.ini`, `.gitignore` | **Backend** (`backend`) (shared) | Environment, test config (`pythonpath = .`), and ignore rules (`.venv`, `.env`, `models/`) |
 
-`app/judge.py` is a local Ollama LLM judge. It requires an Ollama server. If Ollama is unreachable, times out, or returns unparseable output, the judge returns `BLOCK` with a reason beginning `JUDGE_ERROR:`. For tests only, `JUDGE_BACKEND=stub` enables a stub backend that always returns `ALLOW`.
+`app/judge.py` is a local Ollama LLM judge. It requires an Ollama server. If Ollama is unreachable, times out, or returns unparseable output, its internal result uses a `JUDGE_ERROR:` reason for evaluation scripts. The pipeline logs that technical error server-side and returns `BLOCK` with the user-facing reason `Judge unavailable, blocked for safety.` For tests only, `JUDGE_BACKEND=stub` enables a stub backend that always returns `ALLOW`.
 
 ## How to Set Up and Run (Ubuntu, CPU-only)
 

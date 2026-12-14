@@ -142,6 +142,42 @@ def test_pipeline_reports_judge_layer_with_ollama_judge_mocked(monkeypatch) -> N
     }
 
 
+def test_pipeline_hides_judge_error_from_result_and_logs_it(monkeypatch, caplog) -> None:
+    technical_error = "JUDGE_ERROR: ConnectionError: private endpoint details"
+    monkeypatch.setattr(pipeline, "predict_score", lambda _: 0.45)
+    monkeypatch.setattr(
+        pipeline,
+        "judge",
+        lambda _: {"verdict": "block", "reason": technical_error},
+    )
+
+    result = pipeline.check("Ambiguous prompt")
+
+    assert result == {
+        "verdict": "block",
+        "score": 0.45,
+        "reason": "Judge unavailable, blocked for safety.",
+        "layer": "judge",
+    }
+    assert technical_error in caplog.text
+    assert technical_error not in result["reason"]
+
+
+def test_pipeline_fails_closed_when_judge_raises(monkeypatch, caplog) -> None:
+    monkeypatch.setattr(pipeline, "predict_score", lambda _: 0.45)
+
+    def fail_judge(_: str) -> dict[str, str]:
+        raise RuntimeError("private judge diagnostic")
+
+    monkeypatch.setattr(pipeline, "judge", fail_judge)
+
+    result = pipeline.check("Ambiguous prompt")
+
+    assert result["verdict"] == "block"
+    assert result["reason"] == "Judge unavailable, blocked for safety."
+    assert "private judge diagnostic" in caplog.text
+
+
 def test_pipeline_judge_stub_discloses_not_real_yet(monkeypatch) -> None:
     monkeypatch.setenv("JUDGE_BACKEND", "stub")
     monkeypatch.setattr(pipeline, "predict_score", lambda _: 0.45)

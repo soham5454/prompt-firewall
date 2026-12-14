@@ -1,5 +1,6 @@
 """Firewall orchestration pipeline: rules -> ML score -> LLM judge."""
 
+import logging
 from typing import Any
 
 from app import judge as judge_module
@@ -10,6 +11,8 @@ from app.rules import check_rules
 
 LOW_RISK_THRESHOLD = 0.3
 HIGH_RISK_THRESHOLD = 0.8
+JUDGE_FAILURE_REASON = "Judge unavailable, blocked for safety."
+logger = logging.getLogger(__name__)
 
 # TODO(Backend): Make thresholds overridable via environment variables (.env) if needed.
 
@@ -33,6 +36,15 @@ def get_thresholds() -> tuple[float, float]:
     if predict_score is model_module.predict_score and not getattr(model_module, "IS_STUB", False):
         return model_module.get_thresholds()
     return LOW_RISK_THRESHOLD, HIGH_RISK_THRESHOLD
+
+
+def _judge_failure_result(score: float) -> dict[str, Any]:
+    return {
+        "verdict": "block",
+        "score": score,
+        "reason": JUDGE_FAILURE_REASON,
+        "layer": "judge",
+    }
 
 
 def check(text: str) -> dict[str, Any]:
@@ -86,12 +98,26 @@ def check(text: str) -> dict[str, Any]:
             "layer": "classifier",
         }
 
-    judge_result = judge(text)
-    verdict = judge_result.get("verdict")
-    if verdict not in {"allow", "block"}:
-        raise ValueError(f"Invalid verdict from judge: {verdict!r}")
+    try:
+        judge_result = judge(text)
+    except Exception:
+        logger.exception("LLM judge raised an unexpected error")
+        return _judge_failure_result(score)
 
+    if not isinstance(judge_result, dict):
+        logger.error("LLM judge returned an invalid result: %r", judge_result)
+        return _judge_failure_result(score)
+
+    verdict = judge_result.get("verdict")
     reason = str(judge_result.get("reason", ""))
+    if reason.startswith("JUDGE_ERROR:"):
+        logger.error("LLM judge failed: %s", reason)
+        return _judge_failure_result(score)
+
+    if verdict not in {"allow", "block"}:
+        logger.error("LLM judge returned an invalid verdict: %r", verdict)
+        return _judge_failure_result(score)
+
     if model_stub and _is_judge_stub_active():
         reason = f"{reason} (ML score {score:.2f} is also a stub and is not real yet.)"
 
