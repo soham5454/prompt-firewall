@@ -11,7 +11,7 @@
 | Ayus Chakraborty | Member | [@ayuschakraborty108-ops](https://github.com/ayuschakraborty108-ops) |
 | Rudranil Mukherjee | Member | [@rudranilmukherjeeabl2008-debug](https://github.com/rudranilmukherjeeabl2008-debug) |
 
-A modular skeleton for a CPU-only **Prompt Injection & Jailbreak Firewall** designed for Ubuntu (no GPU required) and structured for a 4-person team (**ML**, **LLM**, **Backend**, **Data**).
+A modular, CPU-only **Prompt Injection & Jailbreak Firewall** designed for Ubuntu (no GPU required) and structured for a 4-person team (**ML**, **LLM**, **Backend**, **Data**).
 
 ## Architecture
 
@@ -31,11 +31,12 @@ Input text
 
 ## Return Contract (`check()`)
 
-`check(text)` in `app/pipeline.py` (and `POST /check` in `app/api.py`) **must always return** a JSON object / `dict` containing exactly these three fields:
+`check(text)` in `app/pipeline.py` (and `POST /check` in `app/api.py`) returns a JSON object / `dict` containing exactly these four fields:
 
 - `verdict` (`"allow"` or `"block"`): Final firewall decision.
 - `score` (`number` in `[0.0, 1.0]`): Risk score (`1.0` on regex rule match, otherwise ML score).
 - `reason` (`string`): Human-readable explanation of the decision. When `JUDGE_BACKEND=stub` is used for tests, `reason` states that it is a stub and not real yet.
+- `layer` (`"rules"`, `"classifier"`, or `"judge"`): Pipeline layer that made the final decision.
 
 Example:
 
@@ -43,7 +44,8 @@ Example:
 {
   "verdict": "allow",
   "score": 0.5,
-  "reason": "ollama:qwen2.5:3b verdict=ALLOW"
+  "reason": "ollama:qwen2.5:3b verdict=ALLOW",
+  "layer": "judge"
 }
 ```
 
@@ -54,18 +56,18 @@ Example:
 | `app/model.py` | **ML** (`ml`) | Loads `models/classifier.joblib` and scores `0.0..1.0` (`predict_score`); fails clearly if missing |
 | `train.py` | **ML** (`ml`) & **Data** (`data`) | Trains TF-IDF (word + char) + LogisticRegression on `data/train.csv` with `StratifiedGroupKFold` |
 | `scripts/evaluate.py` | **ML** (`ml`) | Single-shot evaluation on `data/test.csv` (with/without near-dups, by source & length, rule FPR) |
-| `app/judge.py` | **LLM** (`llm`) | LLM-as-a-judge: `judge(text)` calls a local Ollama model, strict ALLOW/BLOCK parsing, fail-closed on errors. `JUDGE_BACKEND=stub` restores the old stub for tests. |
+| `app/judge.py` | **LLM** (`llm`) | LLM-as-a-judge: `judge(text)` calls a local Ollama model, strict ALLOW/BLOCK parsing, fail-closed on errors. `JUDGE_BACKEND=stub` enables a test-only stub backend. |
 | `data/data.csv` | **Data** (`data`) | Starter `text,label` dataset (`0` = safe, `1` = attack) kept for skeleton tests |
 | `scripts/build_data.py` | **Data** (`data`) | Downloads HF datasets, adds 100 safe developer questions, cleans, and splits `train.csv`/`test.csv` |
 | `data/train.csv`, `data/test.csv` | **Data** (`data`) | Stratified 80/20 `text,label,source` dataset splits (zero overlap) |
 | `app/rules.py` | **Backend** (`backend`) & **Data** (`data`) | Regex attack patterns `check_rules(text)` (`TODO(Backend)`, `TODO(Data)`) |
-| `app/pipeline.py` | **Backend** (`backend`) | Orchestrator `check(text)` enforcing the `verdict`/`score`/`reason` contract |
+| `app/pipeline.py` | **Backend** (`backend`) | Orchestrator `check(text)` enforcing the `verdict`/`score`/`reason`/`layer` contract |
 | `app/api.py` | **Backend** (`backend`) | FastAPI server exposing `POST /check` and `GET /health` (`TODO(Backend)`) |
-| `dashboard.py` | **Backend** (`backend`) | Streamlit UI calling `POST /check` (`TODO(Backend)`) |
+| `dashboard.py` | **Backend** (`backend`) | Streamlit UI showing the decision, layer, and response time from `POST /check` (`TODO(Backend)`) |
 | `tests/test_pipeline.py`, `tests/test_data.py` | **Backend**, **ML**, & **Data** | Pytest suites covering rules, ML classifier, `JUDGE_BACKEND=stub` compatibility, pipeline, API, and dataset invariants |
 | `requirements.txt`, `pytest.ini`, `.gitignore` | **Backend** (`backend`) (shared) | Environment, test config (`pythonpath = .`), and ignore rules (`.venv`, `.env`, `models/`) |
 
-`app/judge.py` is a real local LLM judge. It requires an Ollama server. If Ollama is unreachable, times out, or returns unparseable output, the judge returns `BLOCK` with a reason beginning `JUDGE_ERROR:`. Set `JUDGE_BACKEND=stub` to use the old behavior (always `ALLOW`, for tests only).
+`app/judge.py` is a local Ollama LLM judge. It requires an Ollama server. If Ollama is unreachable, times out, or returns unparseable output, the judge returns `BLOCK` with a reason beginning `JUDGE_ERROR:`. For tests only, `JUDGE_BACKEND=stub` enables a stub backend that always returns `ALLOW`.
 
 ## How to Set Up and Run (Ubuntu, CPU-only)
 
