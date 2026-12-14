@@ -189,5 +189,3 @@ On the 37 escalated rows, the judge caught 14 of 16 attacks (recall 0.875) and b
 - The script that produced `reports/final_eval/test_results.json` was run inline and is not committed. `reports/final_eval/recomputed_metrics.json` verifies every stored metric from the 410 saved per-row predictions (189 of 189 fields match), but it cannot regenerate the predictions themselves. Rerunning `scripts/evaluate.py` will not reproduce these numbers.
 - This repository remains an experimental prototype and is not hardened for production deployment (e.g., no auth, rate limiting, or prompt-drift monitoring).
 
-
-_Edited from Termux._
