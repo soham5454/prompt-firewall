@@ -21,7 +21,7 @@
 
 ## 4. 03 Dataset Information
 - Sources: deepset/prompt-injections (662), jackhhao/jailbreak-classification (1,289).
-- Safe set: 100 generated safe developer questions that use words like ignore, kill, and override.
+- Safe set: 100 generated safe developer questions with words like ignore, kill, override.
 - Deduplicated 80/20 split with zero text overlap: 1,641 train and 410 test rows.
 - Split balance: train 910 safe / 731 attack; test 227 safe / 183 attack.
 
