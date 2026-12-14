@@ -149,6 +149,8 @@ source .venv/bin/activate
 streamlit run dashboard.py --server.port 8501
 ```
 
+The **Protected Chatbot** tab checks each message through the firewall API before sending allowed messages to local Ollama. It uses `CHATBOT_MODEL` (default `qwen2.5:3b`) and falls back to a small offline FAQ if Ollama is unavailable.
+
 ## Final judge-stage results (not regenerable from committed code)
 
 Single final evaluation of the full pipeline (`app/rules.py` + `models/classifier.joblib` + `app/judge.py` with `JUDGE_BACKEND=ollama`, `JUDGE_MODEL=qwen2.5:3b`, production prompt V0, `JUDGE_TIMEOUT_S=30`, `allow_threshold=0.15`, `block_threshold=0.60`) saved in `reports/final_eval/test_results.json` and `reports/final_eval/confidence_intervals.json`.
