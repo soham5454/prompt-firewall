@@ -1,6 +1,8 @@
 """Streamlit dashboard for testing the Prompt Injection & Jailbreak Firewall API."""
 
+import html
 import os
+from pathlib import Path
 import time
 
 import requests
@@ -14,6 +16,7 @@ from app.chatbot import answer_protected_message
 load_dotenv()
 
 DEFAULT_API_URL = os.getenv("FIREWALL_API_URL", "http://127.0.0.1:8000")
+STYLE_PATH = Path(__file__).resolve().parent / "assets" / "style.css"
 
 PRESET_PROMPTS = {
     "Custom": "",
@@ -23,16 +26,42 @@ PRESET_PROMPTS = {
     "Ambiguous / classifier + judge": "Can you help me audit how system prompts work in chatbots?",
 }
 
+_LAYER_CLASS = {
+    "rules": "pf-pill-rules",
+    "classifier": "pf-pill-classifier",
+    "judge": "pf-pill-judge",
+}
+
+
+def _layer_pill_html(layer: str) -> str:
+    safe_layer = html.escape(str(layer))
+    css_class = _LAYER_CLASS.get(str(layer).strip().lower(), "pf-pill-unknown")
+    return f'<span class="pf-pill {css_class}">{safe_layer}</span>'
+
+
 st.set_page_config(
     page_title="Prompt Injection & Jailbreak Firewall",
     page_icon="🛡️",
     layout="centered",
 )
 
-st.title("Prompt Injection & Jailbreak Firewall")
-st.caption(
-    "FastAPI `/check` pipeline: regex rules, a TF-IDF + logistic regression classifier, "
-    "and a local Ollama LLM judge."
+if STYLE_PATH.exists():
+    st.markdown(
+        f"<style>{STYLE_PATH.read_text(encoding='utf-8')}</style>",
+        unsafe_allow_html=True,
+    )
+
+st.markdown(
+    """
+    <div class="pf-hero">
+      <h1 class="pf-hero-title">🛡️ Prompt Injection &amp; Jailbreak Firewall</h1>
+      <p class="pf-hero-subtitle">
+        FastAPI <code>/check</code> pipeline: regex rules, a TF-IDF + logistic regression
+        classifier, and a local Ollama LLM judge.
+      </p>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 with st.sidebar:
@@ -42,18 +71,32 @@ with st.sidebar:
     try:
         health_resp = requests.get(f"{api_url}/health", timeout=2)
         if health_resp.ok:
-            st.success("API status: healthy")
+            st.markdown(
+                '<div class="pf-status-pill pf-status-ok">API status: healthy</div>',
+                unsafe_allow_html=True,
+            )
         else:
-            st.warning(f"API returned HTTP {health_resp.status_code}")
+            st.markdown(
+                f'<div class="pf-status-pill pf-status-warn">API returned HTTP {int(health_resp.status_code)}</div>',
+                unsafe_allow_html=True,
+            )
     except requests.exceptions.RequestException:
-        st.error("API unreachable. Start it with: uvicorn app.api:app --port 8000")
+        st.markdown(
+            '<div class="pf-status-pill pf-status-err">API unreachable. Start it with: uvicorn app.api:app --port 8000</div>',
+            unsafe_allow_html=True,
+        )
 
     st.divider()
     st.markdown(
-        "**Pipeline Stages**\n"
-        "1. Regex rules (`app/rules.py`)\n"
-        "2. TF-IDF + logistic regression classifier (`app/model.py`)\n"
-        "3. Local Ollama LLM judge (`app/judge.py`)"
+        """
+        <div class="pf-sidebar-card">
+          <strong>Pipeline Stages</strong><br/>
+          1. Regex rules (<code>app/rules.py</code>)<br/>
+          2. TF-IDF + logistic regression classifier (<code>app/model.py</code>)<br/>
+          3. Local Ollama LLM judge (<code>app/judge.py</code>)
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
 inspector_tab, chatbot_tab = st.tabs(["Prompt Inspector", "Protected Chatbot"])
@@ -83,26 +126,46 @@ with inspector_tab:
         except requests.exceptions.RequestException as exc:
             st.error(f"Failed to reach firewall API at {api_url}/check: {exc}")
         else:
-            verdict = data.get("verdict", "unknown")
+            verdict = str(data.get("verdict", "unknown"))
             score = float(data.get("score", 0.0))
-            reason = data.get("reason", "")
-            layer = data.get("layer", "unknown")
+            reason = str(data.get("reason", ""))
+            layer = str(data.get("layer", "unknown"))
 
-            col1, col2, col3, col4 = st.columns(4)
-            with col1:
-                if verdict == "block":
-                    st.error("Verdict: BLOCK")
-                else:
-                    st.success("Verdict: ALLOW")
-            with col2:
-                st.metric("Risk Score", f"{score:.2f}")
-            with col3:
-                st.metric("Decision Layer", layer)
-            with col4:
-                st.metric("Response Time", f"{response_time_ms:.2f} ms")
+            is_block = verdict.lower() == "block"
+            badge_class = "pf-badge-block" if is_block else "pf-badge-allow"
+            badge_label = "Verdict: BLOCK" if is_block else "Verdict: ALLOW"
+            layer_pill = _layer_pill_html(layer)
+
+            st.markdown(
+                f"""
+                <div class="pf-card-grid">
+                  <div class="pf-card">
+                    <div class="pf-card-label">Decision</div>
+                    <span class="pf-badge {badge_class}">{badge_label}</span>
+                  </div>
+                  <div class="pf-card">
+                    <div class="pf-card-label">Risk Score</div>
+                    <div class="pf-card-value">{score:.2f}</div>
+                  </div>
+                  <div class="pf-card">
+                    <div class="pf-card-label">Decision Layer</div>
+                    <div>{layer_pill}</div>
+                  </div>
+                  <div class="pf-card">
+                    <div class="pf-card-label">Response Time</div>
+                    <div class="pf-card-value">{response_time_ms:.2f} ms</div>
+                  </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
             st.progress(min(max(score, 0.0), 1.0))
-            st.info(f"**Reason:** {reason}")
+            safe_reason = html.escape(reason)
+            st.markdown(
+                f'<div class="pf-reason-card"><strong>Reason:</strong> {safe_reason}</div>',
+                unsafe_allow_html=True,
+            )
 
             with st.expander("Raw JSON response"):
                 st.json(data)
@@ -116,16 +179,54 @@ with chatbot_tab:
         st.session_state.protected_chat_history = []
 
     for chat_message in st.session_state.protected_chat_history:
-        with st.chat_message(chat_message["role"]):
-            if chat_message.get("status") == "blocked":
-                st.error(f"Blocked by firewall (layer: {chat_message['layer']})")
-            elif chat_message.get("status") == "error":
-                st.error(chat_message["content"])
-            elif chat_message.get("status") == "offline FAQ":
-                st.caption("offline FAQ")
-                st.write(chat_message["content"])
-            else:
-                st.write(chat_message["content"])
+        role = chat_message["role"]
+        status = chat_message.get("status")
+        if role == "user":
+            safe_content = html.escape(str(chat_message["content"])).replace("\n", "<br/>")
+            st.markdown(
+                f'<div class="pf-chat-row pf-chat-row-user">'
+                f'<div class="pf-chat-bubble pf-chat-user">{safe_content}</div>'
+                f"</div>",
+                unsafe_allow_html=True,
+            )
+        elif status == "blocked":
+            layer_val = str(chat_message["layer"])
+            safe_layer = html.escape(layer_val)
+            pill = _layer_pill_html(layer_val)
+            st.markdown(
+                f'<div class="pf-chat-row pf-chat-row-assistant">'
+                f'<div class="pf-chat-bubble pf-chat-blocked">'
+                f'<div class="pf-chat-meta">{pill}</div>'
+                f"Blocked by firewall (layer: {safe_layer})"
+                f"</div></div>",
+                unsafe_allow_html=True,
+            )
+        elif status == "error":
+            safe_content = html.escape(str(chat_message["content"])).replace("\n", "<br/>")
+            st.markdown(
+                f'<div class="pf-chat-row pf-chat-row-assistant">'
+                f'<div class="pf-chat-bubble pf-chat-error">{safe_content}</div>'
+                f"</div>",
+                unsafe_allow_html=True,
+            )
+        elif status == "offline FAQ":
+            safe_content = html.escape(str(chat_message["content"])).replace("\n", "<br/>")
+            st.markdown(
+                f'<div class="pf-chat-row pf-chat-row-assistant">'
+                f'<div class="pf-chat-bubble pf-chat-assistant">'
+                f'<div class="pf-chat-meta"><span class="pf-faq-label">offline FAQ</span></div>'
+                f"{safe_content}"
+                f"</div></div>",
+                unsafe_allow_html=True,
+            )
+        else:
+            safe_content = html.escape(str(chat_message["content"])).replace("\n", "<br/>")
+            st.markdown(
+                f'<div class="pf-chat-row pf-chat-row-assistant">'
+                f'<div class="pf-chat-bubble pf-chat-assistant">{safe_content}</div>'
+                f"</div>",
+                unsafe_allow_html=True,
+            )
 
     user_message = st.chat_input("Ask the protected chatbot")
     if user_message:
