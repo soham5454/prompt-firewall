@@ -1,4 +1,4 @@
-# Prompt Injection & Jailbreak Firewall (Skeleton)
+# Prompt Injection & Jailbreak Firewall
 
 ## Team: Ember Forge
 
