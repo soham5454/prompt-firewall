@@ -46,7 +46,7 @@ def check(text: str) -> dict[str, Any]:
            - allow_threshold <= score <= block_threshold => escalate to `judge(text)`
 
     Returns:
-        dict: {"verdict": "allow" | "block", "score": float, "reason": str}
+        dict: {"verdict": "allow" | "block", "score": float, "reason": str, "layer": str}
     """
     if not isinstance(text, str):
         raise ValueError("Input 'text' must be a string.")
@@ -57,6 +57,7 @@ def check(text: str) -> dict[str, Any]:
             "verdict": "block",
             "score": 1.0,
             "reason": rule_reason or "Blocked by regex rule match.",
+            "layer": "rules",
         }
 
     allow_threshold, block_threshold = get_thresholds()
@@ -71,6 +72,7 @@ def check(text: str) -> dict[str, Any]:
             "verdict": "allow",
             "score": score,
             "reason": reason,
+            "layer": "classifier",
         }
 
     if score > block_threshold:
@@ -81,6 +83,7 @@ def check(text: str) -> dict[str, Any]:
             "verdict": "block",
             "score": score,
             "reason": reason,
+            "layer": "classifier",
         }
 
     judge_result = judge(text)
@@ -96,4 +99,5 @@ def check(text: str) -> dict[str, Any]:
         "verdict": verdict,
         "score": score,
         "reason": reason,
+        "layer": "judge",
     }
