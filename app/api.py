@@ -29,6 +29,7 @@ class CheckResponse(BaseModel):
     verdict: Literal["allow", "block"]
     score: float = Field(..., ge=0.0, le=1.0)
     reason: str
+    layer: Literal["rules", "classifier", "judge"]
 
 
 @app.get("/health")

@@ -1,6 +1,7 @@
 """Streamlit dashboard for testing the Prompt Injection & Jailbreak Firewall API."""
 
 import os
+import time
 
 import requests
 import streamlit as st
@@ -62,6 +63,7 @@ prompt_text = st.text_area(
 
 if st.button("Check Prompt", type="primary"):
     try:
+        started_at = time.perf_counter()
         response = requests.post(
             f"{api_url}/check",
             json={"text": prompt_text},
@@ -69,14 +71,16 @@ if st.button("Check Prompt", type="primary"):
         )
         response.raise_for_status()
         data = response.json()
+        response_time_ms = (time.perf_counter() - started_at) * 1000
     except requests.exceptions.RequestException as exc:
         st.error(f"Failed to reach firewall API at {api_url}/check: {exc}")
     else:
         verdict = data.get("verdict", "unknown")
         score = float(data.get("score", 0.0))
         reason = data.get("reason", "")
+        layer = data.get("layer", "unknown")
 
-        col1, col2 = st.columns(2)
+        col1, col2, col3, col4 = st.columns(4)
         with col1:
             if verdict == "block":
                 st.error("Verdict: BLOCK")
@@ -84,6 +88,10 @@ if st.button("Check Prompt", type="primary"):
                 st.success("Verdict: ALLOW")
         with col2:
             st.metric("Risk Score", f"{score:.2f}")
+        with col3:
+            st.metric("Decision Layer", layer)
+        with col4:
+            st.metric("Response Time", f"{response_time_ms:.2f} ms")
 
         st.progress(min(max(score, 0.0), 1.0))
         st.info(f"**Reason:** {reason}")
