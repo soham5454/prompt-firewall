@@ -11,7 +11,7 @@
 | Ayus Chakraborty | Member | [@ayuschakraborty108-ops](https://github.com/ayuschakraborty108-ops) |
 | Rudranil Mukherjee | Member | [@rudranilmukherjeeabl2008-debug](https://github.com/rudranilmukherjeeabl2008-debug) |
 
-A modular skeleton for a CPU-only **Prompt Injection & Jailbreak Firewall** designed for Ubuntu (no GPU required) and structured for a 4-person team (**ML**, **LLM**, **Backend**, **Data**).
+A CPU-only **Prompt Injection & Jailbreak Firewall** designed for Ubuntu (no GPU required) and structured for a 4-person team (**ML**, **LLM**, **Backend**, **Data**).
 
 ## Architecture
 
