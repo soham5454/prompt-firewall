@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import codecs
 import html
+import os
 import re
 import unicodedata
 from urllib.parse import unquote_to_bytes
@@ -491,6 +492,11 @@ def _undo_leetspeak(text: str) -> tuple[str, bool]:
     return result[:MAX_TEXT_LENGTH], changed
 
 
+def is_normalization_enabled() -> bool:
+    """Return True unless NORMALIZE is explicitly disabled via NORMALIZE=off."""
+    return os.getenv("NORMALIZE", "on").strip().lower() not in {"off", "0", "false", "no"}
+
+
 def normalize(text: str) -> tuple[str, list[str]]:
     """De-obfuscate text and return (cleaned_text, applied_decodings_trace).
 
@@ -499,6 +505,8 @@ def normalize(text: str) -> tuple[str, list[str]]:
     """
     if not isinstance(text, str):
         raise ValueError("Input 'text' must be a string.")
+    if not is_normalization_enabled():
+        return text, []
 
     trace: list[str] = []
     current = _apply_hygiene(text, trace)
