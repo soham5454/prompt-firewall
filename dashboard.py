@@ -10,6 +10,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from app.chatbot import answer_protected_message
+from app.pipeline import get_routing_mode
 
 # TODO(Backend): Add request history log, batch CSV testing, and API key header support.
 
@@ -30,6 +31,12 @@ _LAYER_CLASS = {
     "rules": "pf-pill-rules",
     "classifier": "pf-pill-classifier",
     "judge": "pf-pill-judge",
+}
+
+_ROUTING_LABELS = {
+    "band": "band (judge 0.15–0.60)",
+    "wide": "wide (judge 0.05–0.85)",
+    "judge_all": "judge_all (judge all non-rule)",
 }
 
 
@@ -85,6 +92,28 @@ with st.sidebar:
             '<div class="pf-status-pill pf-status-err">API unreachable. Start it with: uvicorn app.api:app --port 8000</div>',
             unsafe_allow_html=True,
         )
+
+    active_routing: str | None = None
+    try:
+        cfg_resp = requests.get(f"{api_url}/config", timeout=2)
+        if cfg_resp.ok:
+            payload = cfg_resp.json()
+            if isinstance(payload, dict) and isinstance(payload.get("routing"), str):
+                active_routing = payload["routing"]
+    except (requests.exceptions.RequestException, ValueError):
+        active_routing = None
+
+    if active_routing is None:
+        try:
+            active_routing = get_routing_mode()
+        except ValueError:
+            active_routing = os.getenv("ROUTING", "band")
+
+    routing_desc = html.escape(_ROUTING_LABELS.get(active_routing, active_routing))
+    st.markdown(
+        f'<div class="pf-sidebar-card"><strong>Active Routing Mode</strong><br/><code>{routing_desc}</code></div>',
+        unsafe_allow_html=True,
+    )
 
     st.divider()
     st.markdown(

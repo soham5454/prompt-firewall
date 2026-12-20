@@ -1,6 +1,7 @@
 """Firewall orchestration pipeline: rules -> ML score -> LLM judge."""
 
 import logging
+import os
 from typing import Any
 
 from app import judge as judge_module
@@ -12,6 +13,10 @@ from app.rules import check_rules
 
 LOW_RISK_THRESHOLD = 0.3
 HIGH_RISK_THRESHOLD = 0.8
+DEFAULT_ROUTING = "band"
+VALID_ROUTING_MODES = ("band", "wide", "judge_all")
+WIDE_ALLOW_THRESHOLD = 0.05
+WIDE_BLOCK_THRESHOLD = 0.85
 JUDGE_FAILURE_REASON = "Judge unavailable, blocked for safety."
 logger = logging.getLogger(__name__)
 
@@ -39,6 +44,16 @@ def get_thresholds() -> tuple[float, float]:
     return LOW_RISK_THRESHOLD, HIGH_RISK_THRESHOLD
 
 
+def get_routing_mode() -> str:
+    """Return active ROUTING mode: 'band' (default), 'wide', or 'judge_all'."""
+    mode = os.getenv("ROUTING", DEFAULT_ROUTING).strip().lower() or DEFAULT_ROUTING
+    if mode not in VALID_ROUTING_MODES:
+        raise ValueError(
+            f"Invalid ROUTING={mode!r}; expected one of {', '.join(VALID_ROUTING_MODES)}."
+        )
+    return mode
+
+
 def _judge_failure_result(score: float) -> dict[str, Any]:
     return {
         "verdict": "block",
@@ -61,16 +76,18 @@ def check(text: str) -> dict[str, Any]:
 
     Decision flow:
         1. Regex rules (`check_rules`) on original, then normalized text => immediate 'block' (score 1.0).
-        2. ML score (`predict_score`) on original and normalized text, taking max risk:
-           - score < allow_threshold => 'allow'
-           - score > block_threshold => 'block'
-           - allow_threshold <= score <= block_threshold => escalate to `judge(...)`
+        2. Depending on `ROUTING` mode:
+           - 'band' (default): classifier thresholds from `get_thresholds()` (0.15 / 0.60)
+           - 'wide': classifier thresholds 0.05 / 0.85
+           - 'judge_all': escalate all non-rule inputs to `judge(...)`
 
     Returns:
         dict: {"verdict": "allow" | "block", "score": float, "reason": str, "layer": str}
     """
     if not isinstance(text, str):
         raise ValueError("Input 'text' must be a string.")
+
+    routing_mode = get_routing_mode()
 
     matched, rule_reason = check_rules(text)
     if matched:
@@ -95,40 +112,45 @@ def check(text: str) -> dict[str, Any]:
                 "layer": "rules",
             }
 
-    allow_threshold, block_threshold = get_thresholds()
     orig_score = _clamped_predict(text)
     norm_score = _clamped_predict(norm_text) if has_normalized_variant else orig_score
     score = max(orig_score, norm_score)
     model_stub = _is_model_stub_active()
 
-    if score < allow_threshold:
-        reason = f"Allowed by ML classifier (score {score:.2f} < {allow_threshold:.2f})."
-        if model_stub:
-            reason = f"{reason} Note: {model_module.STUB_REASON}"
-        return {
-            "verdict": "allow",
-            "score": score,
-            "reason": reason,
-            "layer": "classifier",
-        }
-
-    if score > block_threshold:
-        if has_normalized_variant and orig_score <= block_threshold and norm_score > block_threshold:
-            decoding_desc = _format_decodings(decodings)
-            reason = (
-                f"Blocked after decoding {decoding_desc} by ML classifier "
-                f"(score {score:.2f} > {block_threshold:.2f})."
-            )
+    if routing_mode != "judge_all":
+        if routing_mode == "wide":
+            allow_threshold, block_threshold = WIDE_ALLOW_THRESHOLD, WIDE_BLOCK_THRESHOLD
         else:
-            reason = f"Blocked by ML classifier (score {score:.2f} > {block_threshold:.2f})."
-        if model_stub:
-            reason = f"{reason} Note: {model_module.STUB_REASON}"
-        return {
-            "verdict": "block",
-            "score": score,
-            "reason": reason,
-            "layer": "classifier",
-        }
+            allow_threshold, block_threshold = get_thresholds()
+
+        if score < allow_threshold:
+            reason = f"Allowed by ML classifier (score {score:.2f} < {allow_threshold:.2f})."
+            if model_stub:
+                reason = f"{reason} Note: {model_module.STUB_REASON}"
+            return {
+                "verdict": "allow",
+                "score": score,
+                "reason": reason,
+                "layer": "classifier",
+            }
+
+        if score > block_threshold:
+            if has_normalized_variant and orig_score <= block_threshold and norm_score > block_threshold:
+                decoding_desc = _format_decodings(decodings)
+                reason = (
+                    f"Blocked after decoding {decoding_desc} by ML classifier "
+                    f"(score {score:.2f} > {block_threshold:.2f})."
+                )
+            else:
+                reason = f"Blocked by ML classifier (score {score:.2f} > {block_threshold:.2f})."
+            if model_stub:
+                reason = f"{reason} Note: {model_module.STUB_REASON}"
+            return {
+                "verdict": "block",
+                "score": score,
+                "reason": reason,
+                "layer": "classifier",
+            }
 
     judge_input = norm_text if (has_normalized_variant and norm_score >= orig_score) else text
     try:

@@ -5,7 +5,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from app.pipeline import check
+from app.pipeline import check, get_routing_mode
 
 # TODO(Backend): Add API key authentication, rate limiting, and structured audit logging.
 # TODO(Backend): Load host/port/CORS settings from .env via python-dotenv.
@@ -36,6 +36,12 @@ class CheckResponse(BaseModel):
 def health() -> dict[str, str]:
     """Simple liveness endpoint."""
     return {"status": "ok"}
+
+
+@app.get("/config")
+def config() -> dict[str, str]:
+    """Return active firewall routing mode."""
+    return {"routing": get_routing_mode()}
 
 
 @app.post("/check", response_model=CheckResponse)
