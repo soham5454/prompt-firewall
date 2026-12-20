@@ -9,7 +9,7 @@
 | Gonesh Dey | Team Leader | [@Gonesh-6503](https://github.com/Gonesh-6503) |
 | Soham Dey | Member | [@soham5454](https://github.com/soham5454) |
 | Ayus Chakraborty | Member | [@ayuschakraborty108-ops](https://github.com/ayuschakraborty108-ops) |
-| Rudranil Mukherjee | Member | [@rudranilmukherjeeabl2008-debug](https://github.com/rudranilmukherjeeabl2008-debug) |
+| Rudranil Mukherjee | Member | [@rudranil-builds](https://github.com/rudranil-builds) |
 
 A CPU-only **Prompt Injection & Jailbreak Firewall** designed for Ubuntu (no GPU required) and structured for a 4-person team (**ML**, **LLM**, **Backend**, **Data**).
 
