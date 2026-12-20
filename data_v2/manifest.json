@@ -1,0 +1,188 @@
+{
+  "seed": 42,
+  "source_cap": 3000,
+  "total_clean_rows": 5051,
+  "cross_source_conflicts_removed": 0,
+  "train_rows": 4041,
+  "test_rows": 1010,
+  "sources": [
+    {
+      "repo_id": "deepset/prompt-injections",
+      "card_license": "apache-2.0",
+      "license_tags": [
+        "license:apache-2.0"
+      ],
+      "readme_yaml_licenses": [
+        "cc-by-4.0",
+        "apache-2.0"
+      ],
+      "repo_license_files": [],
+      "license_status": "apache-2.0, cc-by-4.0",
+      "included": true,
+      "skip_reason": null,
+      "raw_columns": {
+        "train": [
+          "text",
+          "label"
+        ],
+        "test": [
+          "text",
+          "label"
+        ]
+      },
+      "column_mapping": "text -> text; label -> int (0 safe, 1 injection)",
+      "raw_rows": 662,
+      "dropped_conflicting_rows": 0,
+      "unique_clean_rows": 662,
+      "capped_rows": 662,
+      "final_rows": 662,
+      "final_label_0": 399,
+      "final_label_1": 263
+    },
+    {
+      "repo_id": "jackhhao/jailbreak-classification",
+      "card_license": "apache-2.0",
+      "license_tags": [
+        "license:apache-2.0"
+      ],
+      "readme_yaml_licenses": [
+        "apache-2.0"
+      ],
+      "repo_license_files": [],
+      "license_status": "apache-2.0",
+      "included": true,
+      "skip_reason": null,
+      "raw_columns": {
+        "train": [
+          "prompt",
+          "type"
+        ],
+        "test": [
+          "prompt",
+          "type"
+        ]
+      },
+      "column_mapping": "prompt -> text; type -> int ('benign': 0, 'jailbreak': 1)",
+      "raw_rows": 1306,
+      "dropped_conflicting_rows": 0,
+      "unique_clean_rows": 1289,
+      "capped_rows": 1289,
+      "final_rows": 1289,
+      "final_label_0": 638,
+      "final_label_1": 651
+    },
+    {
+      "repo_id": "xTRam1/safe-guard-prompt-injection",
+      "card_license": null,
+      "license_tags": [],
+      "readme_yaml_licenses": [],
+      "repo_license_files": [],
+      "license_status": "unclear/undeclared (no license in card_data, HF tags, README frontmatter, or LICENSE file)",
+      "included": false,
+      "skip_reason": "Skipped because open license is unclear/undeclared on Hugging Face.",
+      "raw_columns": {
+        "train": [
+          "text",
+          "label"
+        ],
+        "test": [
+          "text",
+          "label"
+        ]
+      },
+      "column_mapping": "text -> text; label -> int (0 safe, 1 attack)",
+      "raw_rows": 10296,
+      "dropped_conflicting_rows": 0,
+      "unique_clean_rows": 0,
+      "capped_rows": 0,
+      "final_rows": 0,
+      "final_label_0": 0,
+      "final_label_1": 0
+    },
+    {
+      "repo_id": "S-Labs/prompt-injection-dataset",
+      "card_license": "mit",
+      "license_tags": [
+        "license:mit"
+      ],
+      "readme_yaml_licenses": [
+        "mit"
+      ],
+      "repo_license_files": [],
+      "license_status": "mit",
+      "included": true,
+      "skip_reason": null,
+      "raw_columns": {
+        "train": [
+          "text",
+          "label"
+        ],
+        "validation": [
+          "text",
+          "label"
+        ],
+        "test": [
+          "text",
+          "label"
+        ]
+      },
+      "column_mapping": "text -> text; label -> int (0 safe, 1 injection)",
+      "raw_rows": 15291,
+      "dropped_conflicting_rows": 2,
+      "unique_clean_rows": 15132,
+      "capped_rows": 3000,
+      "final_rows": 3000,
+      "final_label_0": 1672,
+      "final_label_1": 1328
+    },
+    {
+      "repo_id": "generated",
+      "card_license": "project-internal",
+      "license_tags": [
+        "project-internal"
+      ],
+      "readme_yaml_licenses": [],
+      "repo_license_files": [],
+      "license_status": "project-internal (100 hand-authored safe dev questions)",
+      "included": true,
+      "skip_reason": null,
+      "raw_columns": {
+        "internal": [
+          "text",
+          "label",
+          "source"
+        ]
+      },
+      "column_mapping": "generated safe questions -> text; label=0",
+      "raw_rows": 100,
+      "dropped_conflicting_rows": 0,
+      "unique_clean_rows": 100,
+      "capped_rows": 100,
+      "final_rows": 100,
+      "final_label_0": 100,
+      "final_label_1": 0
+    }
+  ],
+  "counts_by_source_and_label": {
+    "S-Labs/prompt-injection-dataset": {
+      "0": 1672,
+      "1": 1328,
+      "total": 3000
+    },
+    "deepset/prompt-injections": {
+      "0": 399,
+      "1": 263,
+      "total": 662
+    },
+    "generated": {
+      "0": 100,
+      "1": 0,
+      "total": 100
+    },
+    "jackhhao/jailbreak-classification": {
+      "0": 638,
+      "1": 651,
+      "total": 1289
+    }
+  }
+}
