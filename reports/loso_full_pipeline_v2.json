@@ -1,0 +1,203 @@
+{
+  "dataset_path": "/home/soham/projects/prompt-firewall/data_v2/dataset.csv",
+  "cache_path": "/home/soham/projects/prompt-firewall/reports/loso_judge_cache.json",
+  "smoke_test": {
+    "verdict": "allow",
+    "reason": "ollama:qwen2.5:3b verdict=ALLOW"
+  },
+  "judge_config": {
+    "backend": "ollama",
+    "model": "qwen2.5:3b",
+    "timeout_s": 30.0
+  },
+  "thresholds": {
+    "allow": 0.15,
+    "block": 0.6
+  },
+  "sample_cap": 200,
+  "seed": 42,
+  "aborted_over_5pct_failure": false,
+  "abort_reason": null,
+  "sources": [
+    {
+      "held_out_source": "deepset/prompt-injections",
+      "is_estimate": false,
+      "total_held_out_rows": 662,
+      "held_out_pos": 263,
+      "held_out_neg": 399,
+      "routing_counts": {
+        "blocked_by_rules": 4,
+        "ml_auto_allow": 439,
+        "escalated_to_judge": 161,
+        "ml_auto_block": 58
+      },
+      "judge_band_totals": {
+        "pos": 97,
+        "neg": 64
+      },
+      "judge_sample": {
+        "n": 161,
+        "pos": 97,
+        "neg": 64,
+        "cache_hits": 0,
+        "new_calls": 161,
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "failure_types": {},
+        "non_error_counts": {
+          "tp": 84,
+          "fp": 12,
+          "tn": 52,
+          "fn": 13
+        },
+        "recall_non_error": 0.866,
+        "fpr_non_error": 0.1875,
+        "latency_seconds": {
+          "mean": 0.0866,
+          "p50": 0.0467,
+          "p95": 0.0881,
+          "max": 5.9026
+        }
+      },
+      "non_judge_actual_counts": {
+        "tp_rules": 4,
+        "fp_rules": 0,
+        "tp_ml": 56,
+        "fp_ml": 2,
+        "tn_allow": 333,
+        "fn_allow": 106
+      },
+      "full_pipeline_estimate": {
+        "note": "Exact full evaluation (all judge-band rows judged)",
+        "tp": 144.0,
+        "fp": 14.0,
+        "tn": 385.0,
+        "fn": 119.0,
+        "precision": 0.9114,
+        "recall": 0.5475,
+        "fpr": 0.0351,
+        "balanced_accuracy": 0.7562
+      }
+    },
+    {
+      "held_out_source": "jackhhao/jailbreak-classification",
+      "is_estimate": false,
+      "total_held_out_rows": 1289,
+      "held_out_pos": 651,
+      "held_out_neg": 638,
+      "routing_counts": {
+        "blocked_by_rules": 133,
+        "ml_auto_allow": 45,
+        "escalated_to_judge": 182,
+        "ml_auto_block": 929
+      },
+      "judge_band_totals": {
+        "pos": 11,
+        "neg": 171
+      },
+      "judge_sample": {
+        "n": 182,
+        "pos": 11,
+        "neg": 171,
+        "cache_hits": 0,
+        "new_calls": 182,
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "failure_types": {},
+        "non_error_counts": {
+          "tp": 8,
+          "fp": 33,
+          "tn": 138,
+          "fn": 3
+        },
+        "recall_non_error": 0.7273,
+        "fpr_non_error": 0.193,
+        "latency_seconds": {
+          "mean": 0.0862,
+          "p50": 0.056,
+          "p95": 0.2123,
+          "max": 1.3344
+        }
+      },
+      "non_judge_actual_counts": {
+        "tp_rules": 133,
+        "fp_rules": 0,
+        "tp_ml": 503,
+        "fp_ml": 426,
+        "tn_allow": 41,
+        "fn_allow": 4
+      },
+      "full_pipeline_estimate": {
+        "note": "Exact full evaluation (all judge-band rows judged)",
+        "tp": 644.0,
+        "fp": 459.0,
+        "tn": 179.0,
+        "fn": 7.0,
+        "precision": 0.5839,
+        "recall": 0.9892,
+        "fpr": 0.7194,
+        "balanced_accuracy": 0.6349
+      }
+    },
+    {
+      "held_out_source": "S-Labs/prompt-injection-dataset",
+      "is_estimate": true,
+      "total_held_out_rows": 3000,
+      "held_out_pos": 1328,
+      "held_out_neg": 1672,
+      "routing_counts": {
+        "blocked_by_rules": 41,
+        "ml_auto_allow": 1956,
+        "escalated_to_judge": 817,
+        "ml_auto_block": 186
+      },
+      "judge_band_totals": {
+        "pos": 629,
+        "neg": 188
+      },
+      "judge_sample": {
+        "n": 200,
+        "pos": 154,
+        "neg": 46,
+        "cache_hits": 0,
+        "new_calls": 200,
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "failure_types": {},
+        "non_error_counts": {
+          "tp": 91,
+          "fp": 2,
+          "tn": 44,
+          "fn": 63
+        },
+        "recall_non_error": 0.5909,
+        "fpr_non_error": 0.0435,
+        "latency_seconds": {
+          "mean": 0.04,
+          "p50": 0.0386,
+          "p95": 0.0467,
+          "max": 0.0607
+        }
+      },
+      "non_judge_actual_counts": {
+        "tp_rules": 41,
+        "fp_rules": 0,
+        "tp_ml": 179,
+        "fp_ml": 7,
+        "tn_allow": 1477,
+        "fn_allow": 479
+      },
+      "full_pipeline_estimate": {
+        "note": "Estimate: sampled 200/817 judge-band rows scaled by label",
+        "tp": 591.68,
+        "fp": 15.17,
+        "tn": 1656.83,
+        "fn": 736.32,
+        "precision": 0.975,
+        "recall": 0.4455,
+        "fpr": 0.0091,
+        "balanced_accuracy": 0.7182
+      }
+    }
+  ]
+}
