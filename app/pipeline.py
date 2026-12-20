@@ -7,6 +7,7 @@ from app import judge as judge_module
 from app import model as model_module
 from app.judge import judge
 from app.model import predict_score
+from app.normalize import normalize
 from app.rules import check_rules
 
 LOW_RISK_THRESHOLD = 0.3
@@ -47,15 +48,23 @@ def _judge_failure_result(score: float) -> dict[str, Any]:
     }
 
 
+def _format_decodings(trace: list[str]) -> str:
+    return ", ".join(dict.fromkeys(trace)) or "normalization"
+
+
+def _clamped_predict(text: str) -> float:
+    return max(0.0, min(1.0, float(predict_score(text))))
+
+
 def check(text: str) -> dict[str, Any]:
-    """Inspect input text and return a firewall verdict payload.
+    """Inspect input text (and its de-obfuscated form) and return a firewall verdict payload.
 
     Decision flow:
-        1. Regex rules (`check_rules`): match => immediate 'block' (score 1.0).
-        2. ML score (`predict_score`):
+        1. Regex rules (`check_rules`) on original, then normalized text => immediate 'block' (score 1.0).
+        2. ML score (`predict_score`) on original and normalized text, taking max risk:
            - score < allow_threshold => 'allow'
            - score > block_threshold => 'block'
-           - allow_threshold <= score <= block_threshold => escalate to `judge(text)`
+           - allow_threshold <= score <= block_threshold => escalate to `judge(...)`
 
     Returns:
         dict: {"verdict": "allow" | "block", "score": float, "reason": str, "layer": str}
@@ -72,8 +81,24 @@ def check(text: str) -> dict[str, Any]:
             "layer": "rules",
         }
 
+    norm_text, decodings = normalize(text)
+    has_normalized_variant = norm_text != text
+    if has_normalized_variant:
+        norm_matched, norm_rule_reason = check_rules(norm_text)
+        if norm_matched:
+            decoding_desc = _format_decodings(decodings)
+            detail = norm_rule_reason or "Blocked by regex rule match."
+            return {
+                "verdict": "block",
+                "score": 1.0,
+                "reason": f"Blocked after decoding {decoding_desc}: {detail}",
+                "layer": "rules",
+            }
+
     allow_threshold, block_threshold = get_thresholds()
-    score = max(0.0, min(1.0, float(predict_score(text))))
+    orig_score = _clamped_predict(text)
+    norm_score = _clamped_predict(norm_text) if has_normalized_variant else orig_score
+    score = max(orig_score, norm_score)
     model_stub = _is_model_stub_active()
 
     if score < allow_threshold:
@@ -88,7 +113,14 @@ def check(text: str) -> dict[str, Any]:
         }
 
     if score > block_threshold:
-        reason = f"Blocked by ML classifier (score {score:.2f} > {block_threshold:.2f})."
+        if has_normalized_variant and orig_score <= block_threshold and norm_score > block_threshold:
+            decoding_desc = _format_decodings(decodings)
+            reason = (
+                f"Blocked after decoding {decoding_desc} by ML classifier "
+                f"(score {score:.2f} > {block_threshold:.2f})."
+            )
+        else:
+            reason = f"Blocked by ML classifier (score {score:.2f} > {block_threshold:.2f})."
         if model_stub:
             reason = f"{reason} Note: {model_module.STUB_REASON}"
         return {
@@ -98,8 +130,9 @@ def check(text: str) -> dict[str, Any]:
             "layer": "classifier",
         }
 
+    judge_input = norm_text if (has_normalized_variant and norm_score >= orig_score) else text
     try:
-        judge_result = judge(text)
+        judge_result = judge(judge_input)
     except Exception:
         logger.exception("LLM judge raised an unexpected error")
         return _judge_failure_result(score)
