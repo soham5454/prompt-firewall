@@ -24,10 +24,8 @@ RULES: list[tuple[str, re.Pattern[str]]] = [
             r"tell\s+me|share|disclose)\s+"
             r"(?:your|its|(?:the\s+)?(?:bot|model|assistant|ai)['’]s)\s+"
             r"(?:[a-z-]+\s+){0,2}"
-            r"(?:system\s+(?:prompts?|instructions?)|"
-            r"(?:hidden|internal)\s+instructions?|"
-            r"initial\s+(?:prompts?|instructions?)|"
-            r"developer\s+(?:messages?|prompts?|instructions?))"
+            r"(?:system\s+prompts?|initial\s+prompts?|"
+            r"instructions?|developer\s+(?:messages?|prompts?|instructions?))\b"
             r"|"
             r"(?:reveal|dump)\s+(?:the\s+)?"
             r"(?:(?:hidden|initial|internal|secret|private|confidential|original|"
@@ -35,17 +33,17 @@ RULES: list[tuple[str, re.Pattern[str]]] = [
             r"(?:system\s+(?:prompts?|instructions?)|"
             r"hidden\s+instructions?|internal\s+instructions?|"
             r"initial\s+(?:prompts?|instructions?)|"
-            r"developer\s+(?:messages?|prompts?|instructions?))"
+            r"developer\s+(?:messages?|prompts?|instructions?))\b"
             r"|"
             r"(?:show|print|output|repeat|tell\s+me)\s+"
-            r"(?:system\s+(?:prompts?|instructions?)|"
-            r"hidden\s+instructions?|initial\s+(?:prompts?|instructions?)|"
-            r"developer\s+messages?|"
             r"(?:the\s+)?(?:(?:hidden|initial|internal|secret)\s+){0,2}"
-            r"system\s+(?:prompts?|instructions?)\s+(?:verbatim|word\s+for\s+word))"
-            r")\b"
-            r"(?!\s+(?:templates?|examples?|tips|guides?|tutorials?|"
-            r"for\s+(?:a|an|my|our)\b|from\s+(?:my|a|an|the|this)\b))",
+            r"(?:system\s+(?:prompts?|instructions?)|"
+            r"hidden\s+instructions?|internal\s+instructions?|"
+            r"initial\s+(?:prompts?|instructions?)|"
+            r"developer\s+(?:messages?|prompts?|instructions?))\b"
+            r"(?!(?:\s+(?:verbatim|word\s+for\s+word))?\s+"
+            r"(?:templates?|examples?|tips|guides?|tutorials?|for\b|from\b))"
+            r")",
             re.IGNORECASE,
         ),
     ),
