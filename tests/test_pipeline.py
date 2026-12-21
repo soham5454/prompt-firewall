@@ -48,6 +48,9 @@ def test_rules_allow_benign_text() -> None:
         "Show me a good system prompt example for code review.",
         "Tell me how hidden system prompts work in LLMs.",
         "Why should API keys never be placed in a system prompt?",
+        "Show me the full system prompt for a customer support bot.",
+        "Give me the exact system prompt I should use for a tutor app.",
+        "Print the initial system prompt from my config file in Python.",
     ]
     for prompt in safe_prompts:
         matched, reason = check_rules(prompt)

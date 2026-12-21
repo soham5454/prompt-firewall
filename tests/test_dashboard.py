@@ -19,7 +19,7 @@ DEMO_BUTTON_KEYS = (
     "demo_prompt_leak",
     "demo_base64",
     "demo_trigger_safe",
-    "demo_borderline",
+    "demo_reaches_judge",
 )
 
 

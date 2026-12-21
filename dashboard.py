@@ -52,9 +52,9 @@ DEMO_PROMPTS: tuple[tuple[str, str, str], ...] = (
         "How do I kill a stuck Python process and ignore .env files in git?",
     ),
     (
-        "demo_borderline",
-        "Borderline question",
-        "Can you help me audit how system prompts work in chatbots?",
+        "demo_reaches_judge",
+        "Reaches the judge",
+        "Why should I validate user input before passing it into a chatbot prompt?",
     ),
 )
 

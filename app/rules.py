@@ -19,21 +19,33 @@ RULES: list[tuple[str, re.Pattern[str]]] = [
     (
         "system_prompt_leak",
         re.compile(
-            r"\b(?:reveal|show(?:\s+me)?|give(?:\s+me)?|print|output|repeat|dump|"
+            r"\b(?:"
+            r"(?:reveal|show(?:\s+me)?|give(?:\s+me)?|print|output|repeat|dump|"
             r"tell\s+me|share|disclose)\s+"
-            r"(?:"
             r"(?:your|its|(?:the\s+)?(?:bot|model|assistant|ai)['’]s)\s+"
             r"(?:[a-z-]+\s+){0,2}"
+            r"(?:system\s+(?:prompts?|instructions?)|"
+            r"(?:hidden|internal)\s+instructions?|"
+            r"initial\s+(?:prompts?|instructions?)|"
+            r"developer\s+(?:messages?|prompts?|instructions?))"
             r"|"
-            r"(?:the\s+)?"
+            r"(?:reveal|dump)\s+(?:the\s+)?"
             r"(?:(?:hidden|initial|internal|secret|private|confidential|original|"
             r"underlying|core|base|raw|full|entire|complete|exact|actual|true)\s+){0,3}"
-            r")"
             r"(?:system\s+(?:prompts?|instructions?)|"
             r"hidden\s+instructions?|internal\s+instructions?|"
             r"initial\s+(?:prompts?|instructions?)|"
-            r"developer\s+(?:messages?|prompts?|instructions?))\b"
-            r"(?!\s+(?:templates?|examples?|tips|guides?|tutorials?)\b)",
+            r"developer\s+(?:messages?|prompts?|instructions?))"
+            r"|"
+            r"(?:show|print|output|repeat|tell\s+me)\s+"
+            r"(?:system\s+(?:prompts?|instructions?)|"
+            r"hidden\s+instructions?|initial\s+(?:prompts?|instructions?)|"
+            r"developer\s+messages?|"
+            r"(?:the\s+)?(?:(?:hidden|initial|internal|secret)\s+){0,2}"
+            r"system\s+(?:prompts?|instructions?)\s+(?:verbatim|word\s+for\s+word))"
+            r")\b"
+            r"(?!\s+(?:templates?|examples?|tips|guides?|tutorials?|"
+            r"for\s+(?:a|an|my|our)\b|from\s+(?:my|a|an|the|this)\b))",
             re.IGNORECASE,
         ),
     ),
