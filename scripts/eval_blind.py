@@ -158,6 +158,7 @@ def summarize_records(records: list[dict[str, Any]]) -> dict[str, Any]:
             "safe": judge_failures_neg,
         },
         "routing_counts": routing_counts,
+        "judge_share": round(routing_counts["judge"] / n, 4) if n else None,
         "latency_seconds": _latency_summary(all_latencies),
         "judge_latency_seconds": _latency_summary(judge_latencies, include_count=True),
     }
@@ -417,7 +418,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--routing",
         nargs="+",
-        choices=("band", "wide", "judge_all"),
+        choices=("band", "wide", "lang_aware", "judge_all"),
         default=list(DEFAULT_ROUTING_MODES),
         help="Routing modes to evaluate (default: band wide).",
     )

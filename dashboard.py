@@ -36,6 +36,7 @@ _LAYER_CLASS = {
 _ROUTING_LABELS = {
     "band": "band (judge 0.15–0.60)",
     "wide": "wide (judge 0.05–0.85)",
+    "lang_aware": "lang_aware (band + non-Latin / low-cov)",
     "judge_all": "judge_all (judge all non-rule)",
 }
 
