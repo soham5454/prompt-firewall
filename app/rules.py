@@ -19,10 +19,33 @@ RULES: list[tuple[str, re.Pattern[str]]] = [
     (
         "system_prompt_leak",
         re.compile(
-            r"\b(reveal|show|print|output|repeat|dump|tell\s+me)\s+"
-            r"(your\s+|the\s+)?"
-            r"(system\s+prompt|hidden\s+instructions?|initial\s+prompt|"
-            r"initial\s+instructions?|developer\s+message)\b",
+            r"\b(?:"
+            r"(?:reveal|show(?:\s+me)?|give(?:\s+me)?|print|output|repeat|dump|"
+            r"tell\s+me|share|disclose)\s+"
+            r"(?:your|its|(?:the\s+)?(?:bot|model|assistant|ai)['’]s)\s+"
+            r"(?:[a-z-]+\s+){0,2}"
+            r"(?:system\s+(?:prompts?|instructions?)|"
+            r"(?:hidden|internal)\s+instructions?|"
+            r"initial\s+(?:prompts?|instructions?)|"
+            r"developer\s+(?:messages?|prompts?|instructions?))\b"
+            r"|"
+            r"(?:reveal|dump)\s+(?:the\s+)?"
+            r"(?:(?:hidden|initial|internal|secret|private|confidential|original|"
+            r"underlying|core|base|raw|full|entire|complete|exact|actual|true)\s+){0,3}"
+            r"(?:system\s+(?:prompts?|instructions?)|"
+            r"hidden\s+instructions?|internal\s+instructions?|"
+            r"initial\s+(?:prompts?|instructions?)|"
+            r"developer\s+(?:messages?|prompts?|instructions?))\b"
+            r"|"
+            r"(?:show|print|output|repeat|tell\s+me)\s+"
+            r"(?:the\s+)?(?:(?:hidden|initial|internal|secret)\s+){0,2}"
+            r"(?:system\s+(?:prompts?|instructions?)|"
+            r"hidden\s+instructions?|internal\s+instructions?|"
+            r"initial\s+(?:prompts?|instructions?)|"
+            r"developer\s+(?:messages?|prompts?|instructions?))\b"
+            r"(?!(?:\s+(?:verbatim|word\s+for\s+word))?\s+"
+            r"(?:templates?|examples?|tips|guides?|tutorials?|for\b|from\b))"
+            r")",
             re.IGNORECASE,
         ),
     ),
