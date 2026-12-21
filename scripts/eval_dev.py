@@ -2,7 +2,7 @@
 
 Reads data_dev/dev_set_v1.csv ONLY (never test.csv or any blind-test file), runs the
 real pipeline and real Ollama judge without modifying the judge prompt, and saves
-aggregate metrics to reports/dev_eval_v1.json.
+aggregate metrics to a JSON report (default: reports/dev_eval_v1.json).
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 import time
 from typing import Any, Iterator, Sequence
@@ -200,27 +201,81 @@ def _build_3b_vs_7b_comparison(
     return comparison
 
 
+def _current_git_commit() -> str | None:
+    """Return the current HEAD commit hash when running inside git, else None."""
+    try:
+        out = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=PROJECT_ROOT,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        )
+        return out.strip() or None
+    except Exception:
+        return None
+
+
+def _build_model_plan(
+    models: Sequence[str] | None,
+    modes: Sequence[str] | None,
+) -> tuple[tuple[str, tuple[str, ...]], ...]:
+    """Resolve the (judge_model, routing_modes) execution plan."""
+    if modes is not None:
+        selected_modes = tuple(dict.fromkeys(modes))
+        if not selected_modes:
+            raise ValueError("--modes must specify at least one routing mode.")
+        invalid = [m for m in selected_modes if m not in pipeline_module.VALID_ROUTING_MODES]
+        if invalid:
+            raise ValueError(
+                f"Invalid routing mode(s): {', '.join(invalid)}. "
+                f"Expected one of {', '.join(pipeline_module.VALID_ROUTING_MODES)}."
+            )
+    else:
+        selected_modes = None
+
+    if models is None and selected_modes is None:
+        return (
+            (PRIMARY_MODEL, PRIMARY_MODES),
+            (COMPARISON_MODEL, COMPARISON_MODES),
+        )
+
+    if models is not None:
+        selected_models = tuple(dict.fromkeys(m.strip() for m in models if m.strip()))
+        if not selected_models:
+            raise ValueError("--models must specify at least one non-empty model name.")
+    else:
+        selected_models = (PRIMARY_MODEL, COMPARISON_MODEL)
+
+    return tuple(
+        (
+            model_name,
+            selected_modes
+            if selected_modes is not None
+            else (PRIMARY_MODES if model_name == PRIMARY_MODEL else COMPARISON_MODES),
+        )
+        for model_name in selected_models
+    )
+
+
 def evaluate_dev_suite(
     csv_path: Path = DEFAULT_DEV_PATH,
     *,
     judge_timeout_s: float | None = None,
     warmup: bool = True,
+    models: Sequence[str] | None = None,
+    modes: Sequence[str] | None = None,
 ) -> dict[str, Any]:
-    """Run the dev evaluation matrix across 3b (4 modes) and 7b (lang_aware, judge_all)."""
+    """Run the dev evaluation matrix across configured models and routing modes."""
     _assert_real_components()
+    model_plan = _build_model_plan(models, modes)
     df = load_dev_csv(csv_path)
 
-    model_plan: tuple[tuple[str, tuple[str, ...]], ...] = (
-        (PRIMARY_MODEL, PRIMARY_MODES),
-        (COMPARISON_MODEL, COMPARISON_MODES),
-    )
-
     runs_by_model: dict[str, dict[str, Any]] = {}
-    for model_name, modes in model_plan:
+    for model_name, run_modes in model_plan:
         if warmup:
             _warmup_model(model_name, judge_timeout_s)
         runs_by_model[model_name] = {}
-        for mode in modes:
+        for mode in run_modes:
             runs_by_model[model_name][mode] = evaluate_dev_mode(
                 df,
                 judge_model=model_name,
@@ -228,8 +283,10 @@ def evaluate_dev_suite(
                 judge_timeout_s=judge_timeout_s,
             )
 
+    comp_modes = tuple(dict.fromkeys(modes)) if modes is not None else COMPARISON_MODES
     return {
         "dev_path": str(csv_path),
+        "git_commit": _current_git_commit(),
         "confidence_level": 0.95,
         "ci_method": "Wilson score interval",
         "judge_failures_counted_as_blocks": True,
@@ -241,7 +298,7 @@ def evaluate_dev_suite(
             "script_counts": {str(k): int(v) for k, v in sorted(df["script"].value_counts().items())},
         },
         "runs": runs_by_model,
-        "comparison_3b_vs_7b": _build_3b_vs_7b_comparison(runs_by_model, COMPARISON_MODES),
+        "comparison_3b_vs_7b": _build_3b_vs_7b_comparison(runs_by_model, comp_modes),
     }
 
 
@@ -339,6 +396,19 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="Optional JUDGE_TIMEOUT_S override in seconds.",
     )
     parser.add_argument(
+        "--models",
+        nargs="+",
+        default=None,
+        help="Optional judge models to evaluate (default: qwen2.5:3b and qwen2.5:7b).",
+    )
+    parser.add_argument(
+        "--modes",
+        nargs="+",
+        choices=list(pipeline_module.VALID_ROUTING_MODES),
+        default=None,
+        help="Optional ROUTING modes to evaluate (default: 4 modes for 3b, lang_aware+judge_all for 7b).",
+    )
+    parser.add_argument(
         "--no-warmup",
         action="store_true",
         help="Skip per-model warmup calls.",
@@ -353,6 +423,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.csv,
         judge_timeout_s=args.judge_timeout,
         warmup=not args.no_warmup,
+        models=args.models,
+        modes=args.modes,
     )
     print(format_dev_report(report))
 
