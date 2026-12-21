@@ -151,6 +151,24 @@
   transform: translateY(-1px);
 }
 
+.stButton > button[kind="secondary"] {
+  background: var(--pf-surface);
+  color: var(--pf-text);
+  border: 1px solid var(--pf-border);
+  border-radius: 10px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.stButton > button[kind="secondary"]:hover {
+  background: var(--pf-surface-elevated);
+  border-color: var(--pf-accent);
+  color: #F8FAFC;
+  transform: translateY(-1px);
+}
+
 /* Text inputs & selects */
 .stTextArea textarea,
 .stTextInput input,
@@ -263,6 +281,102 @@
   font-size: 0.94rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
+}
+
+/* Three-stage pipeline trace */
+.pf-stages-section {
+  margin: 0.5rem 0 1rem 0;
+}
+
+.pf-stages-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pf-text-muted);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.pf-stages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.75rem;
+}
+
+.pf-stage-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  min-width: 0;
+}
+
+.pf-stage-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #F8FAFC;
+  margin-bottom: 0.35rem;
+}
+
+.pf-stage-status {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.pf-stage-passed {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.pf-stage-passed .pf-stage-status {
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #BAE6FD;
+}
+
+.pf-stage-decided-allow {
+  border-color: var(--pf-allow-border);
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.pf-stage-decided-allow .pf-stage-status {
+  background: var(--pf-allow-bg);
+  border: 1px solid var(--pf-allow-border);
+  color: var(--pf-allow-text);
+}
+
+.pf-stage-decided-block {
+  border-color: var(--pf-block-border);
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.pf-stage-decided-block .pf-stage-status {
+  background: var(--pf-block-bg);
+  border: 1px solid var(--pf-block-border);
+  color: var(--pf-block-text);
+}
+
+.pf-stage-skipped {
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.pf-stage-skipped .pf-stage-status {
+  background: var(--pf-amber-bg);
+  border: 1px solid var(--pf-amber-border);
+  color: var(--pf-amber-text);
+}
+
+.pf-stage-unreached {
+  opacity: 0.82;
+}
+
+.pf-stage-unreached .pf-stage-status {
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: var(--pf-text-muted);
 }
 
 /* Protected chatbot bubbles */
