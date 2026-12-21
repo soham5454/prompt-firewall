@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap');
 /* Prompt Injection & Jailbreak Firewall - Dark Card UI */
 
 :root {
@@ -468,7 +469,6 @@
 }
 
 /* ===== Neon console theme (overrides the rules above) ===== */
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=JetBrains+Mono:wght@400;700&display=swap');
 
 .stApp {
   background-color: #05070f;
