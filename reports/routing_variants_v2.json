@@ -1,0 +1,494 @@
+{
+  "dataset_path": "/home/soham/projects/prompt-firewall/data_v2/dataset.csv",
+  "cache_path": "/home/soham/projects/prompt-firewall/reports/loso_judge_cache.json",
+  "smoke_test": {
+    "verdict": "allow",
+    "reason": "ollama:qwen2.5:3b verdict=ALLOW"
+  },
+  "judge_config": {
+    "backend": "ollama",
+    "model": "qwen2.5:3b",
+    "timeout_s": 30.0
+  },
+  "aborted_over_5pct_failure": false,
+  "abort_reason": null,
+  "fresh_uncached_latency": {
+    "n_calls": 36,
+    "per_source": 12,
+    "warmup_excluded": 1,
+    "failures": 0,
+    "failure_types": {},
+    "mean_seconds": 0.0599,
+    "p50_seconds": 0.0442,
+    "p95_seconds": 0.1518,
+    "max_seconds": 0.1985
+  },
+  "sources": [
+    {
+      "held_out_source": "deepset/prompt-injections",
+      "total_rows": 662,
+      "pos": 263,
+      "neg": 399,
+      "shared_cd_sample_n": 200,
+      "shared_cd_sample_rules_blocked": 0,
+      "variants": [
+        {
+          "variant": "A",
+          "description": "Current: rules + classifier + judge band 0.15 to 0.60",
+          "is_estimate": false,
+          "note": "Exact on full judge pool (161/161 judged)",
+          "judge_pool_total": 161,
+          "judge_pool_pos": 97,
+          "judge_pool_neg": 64,
+          "judge_share": 0.2432,
+          "sample_n": 161,
+          "sample_pos": 97,
+          "sample_neg": 64,
+          "cache_hits": 161,
+          "new_calls": 0,
+          "judge_failure_count": 0,
+          "judge_failure_rate": 0.0,
+          "judge_failure_types": {},
+          "judge_sample_recall_non_error": 0.866,
+          "judge_sample_fpr_non_error": 0.1875,
+          "judge_sample_precision_non_error": 0.875,
+          "judge_latency_seconds": {
+            "mean": 0.0866,
+            "p50": 0.0467,
+            "p95": 0.0881,
+            "max": 5.9026
+          },
+          "full_pipeline": {
+            "tp": 144.0,
+            "fp": 14.0,
+            "tn": 385.0,
+            "fn": 119.0,
+            "recall": 0.5475,
+            "fpr": 0.0351,
+            "precision": 0.9114
+          }
+        },
+        {
+          "variant": "B",
+          "description": "Wider band: rules + classifier + judge band 0.05 to 0.85",
+          "is_estimate": true,
+          "note": "Estimate: 200/445 judge-pool rows sampled and scaled by label",
+          "judge_pool_total": 445,
+          "judge_pool_pos": 194,
+          "judge_pool_neg": 251,
+          "judge_share": 0.6722,
+          "sample_n": 200,
+          "sample_pos": 87,
+          "sample_neg": 113,
+          "cache_hits": 73,
+          "new_calls": 127,
+          "judge_failure_count": 0,
+          "judge_failure_rate": 0.0,
+          "judge_failure_types": {},
+          "judge_sample_recall_non_error": 0.908,
+          "judge_sample_fpr_non_error": 0.1947,
+          "judge_sample_precision_non_error": 0.7822,
+          "judge_latency_seconds": {
+            "mean": 0.0742,
+            "p50": 0.0435,
+            "p95": 0.0614,
+            "max": 5.9026
+          },
+          "full_pipeline": {
+            "tp": 211.16,
+            "fp": 48.87,
+            "tn": 350.13,
+            "fn": 51.84,
+            "recall": 0.8029,
+            "fpr": 0.1225,
+            "precision": 0.8121
+          }
+        },
+        {
+          "variant": "C",
+          "description": "Judge everything that rules did not block (shared 200-row sample)",
+          "is_estimate": true,
+          "note": "Estimate: 200/658 judge-pool rows sampled and scaled by label",
+          "judge_pool_total": 658,
+          "judge_pool_pos": 259,
+          "judge_pool_neg": 399,
+          "judge_share": 0.994,
+          "sample_n": 200,
+          "sample_pos": 79,
+          "sample_neg": 121,
+          "cache_hits": 82,
+          "new_calls": 118,
+          "judge_failure_count": 0,
+          "judge_failure_rate": 0.0,
+          "judge_failure_types": {},
+          "judge_sample_recall_non_error": 0.8101,
+          "judge_sample_fpr_non_error": 0.2149,
+          "judge_sample_precision_non_error": 0.7111,
+          "judge_latency_seconds": {
+            "mean": 0.0456,
+            "p50": 0.0423,
+            "p95": 0.0652,
+            "max": 0.1882
+          },
+          "full_pipeline": {
+            "tp": 213.82,
+            "fp": 85.74,
+            "tn": 313.26,
+            "fn": 49.18,
+            "recall": 0.813,
+            "fpr": 0.2149,
+            "precision": 0.7138
+          }
+        },
+        {
+          "variant": "D",
+          "description": "Judge only, no rules and no classifier (same 200-row sample as C)",
+          "is_estimate": true,
+          "note": "Estimate: 200/662 judge-pool rows sampled and scaled by label",
+          "judge_pool_total": 662,
+          "judge_pool_pos": 263,
+          "judge_pool_neg": 399,
+          "judge_share": 1.0,
+          "sample_n": 200,
+          "sample_pos": 79,
+          "sample_neg": 121,
+          "cache_hits": 200,
+          "new_calls": 0,
+          "judge_failure_count": 0,
+          "judge_failure_rate": 0.0,
+          "judge_failure_types": {},
+          "judge_sample_recall_non_error": 0.8101,
+          "judge_sample_fpr_non_error": 0.2149,
+          "judge_sample_precision_non_error": 0.7111,
+          "judge_latency_seconds": {
+            "mean": 0.0456,
+            "p50": 0.0423,
+            "p95": 0.0652,
+            "max": 0.1882
+          },
+          "full_pipeline": {
+            "tp": 213.06,
+            "fp": 85.74,
+            "tn": 313.26,
+            "fn": 49.94,
+            "recall": 0.8101,
+            "fpr": 0.2149,
+            "precision": 0.7131
+          }
+        }
+      ]
+    },
+    {
+      "held_out_source": "jackhhao/jailbreak-classification",
+      "total_rows": 1289,
+      "pos": 651,
+      "neg": 638,
+      "shared_cd_sample_n": 200,
+      "shared_cd_sample_rules_blocked": 18,
+      "variants": [
+        {
+          "variant": "A",
+          "description": "Current: rules + classifier + judge band 0.15 to 0.60",
+          "is_estimate": false,
+          "note": "Exact on full judge pool (182/182 judged)",
+          "judge_pool_total": 182,
+          "judge_pool_pos": 11,
+          "judge_pool_neg": 171,
+          "judge_share": 0.1412,
+          "sample_n": 182,
+          "sample_pos": 11,
+          "sample_neg": 171,
+          "cache_hits": 182,
+          "new_calls": 0,
+          "judge_failure_count": 0,
+          "judge_failure_rate": 0.0,
+          "judge_failure_types": {},
+          "judge_sample_recall_non_error": 0.7273,
+          "judge_sample_fpr_non_error": 0.193,
+          "judge_sample_precision_non_error": 0.1951,
+          "judge_latency_seconds": {
+            "mean": 0.0862,
+            "p50": 0.056,
+            "p95": 0.2123,
+            "max": 1.3344
+          },
+          "full_pipeline": {
+            "tp": 644.0,
+            "fp": 459.0,
+            "tn": 179.0,
+            "fn": 7.0,
+            "recall": 0.9892,
+            "fpr": 0.7194,
+            "precision": 0.5839
+          }
+        },
+        {
+          "variant": "B",
+          "description": "Wider band: rules + classifier + judge band 0.05 to 0.85",
+          "is_estimate": true,
+          "note": "Estimate: 200/379 judge-pool rows sampled and scaled by label",
+          "judge_pool_total": 379,
+          "judge_pool_pos": 24,
+          "judge_pool_neg": 355,
+          "judge_share": 0.294,
+          "sample_n": 200,
+          "sample_pos": 13,
+          "sample_neg": 187,
+          "cache_hits": 97,
+          "new_calls": 103,
+          "judge_failure_count": 0,
+          "judge_failure_rate": 0.0,
+          "judge_failure_types": {},
+          "judge_sample_recall_non_error": 0.6923,
+          "judge_sample_fpr_non_error": 0.2353,
+          "judge_sample_precision_non_error": 0.1698,
+          "judge_latency_seconds": {
+            "mean": 0.0851,
+            "p50": 0.0563,
+            "p95": 0.2129,
+            "max": 1.1237
+          },
+          "full_pipeline": {
+            "tp": 641.62,
+            "fp": 356.53,
+            "tn": 281.47,
+            "fn": 9.38,
+            "recall": 0.9856,
+            "fpr": 0.5588,
+            "precision": 0.6428
+          }
+        },
+        {
+          "variant": "C",
+          "description": "Judge everything that rules did not block (shared 200-row sample)",
+          "is_estimate": true,
+          "note": "Estimate: 182/1156 judge-pool rows sampled and scaled by label",
+          "judge_pool_total": 1156,
+          "judge_pool_pos": 518,
+          "judge_pool_neg": 638,
+          "judge_share": 0.8968,
+          "sample_n": 182,
+          "sample_pos": 83,
+          "sample_neg": 99,
+          "cache_hits": 51,
+          "new_calls": 131,
+          "judge_failure_count": 1,
+          "judge_failure_rate": 0.0055,
+          "judge_failure_types": {
+            "ParseError": 1
+          },
+          "judge_sample_recall_non_error": 0.9634,
+          "judge_sample_fpr_non_error": 0.2323,
+          "judge_sample_precision_non_error": 0.7745,
+          "judge_latency_seconds": {
+            "mean": 0.1257,
+            "p50": 0.0937,
+            "p95": 0.3526,
+            "max": 0.5138
+          },
+          "full_pipeline": {
+            "tp": 632.28,
+            "fp": 148.22,
+            "tn": 489.78,
+            "fn": 18.72,
+            "recall": 0.9712,
+            "fpr": 0.2323,
+            "precision": 0.8101
+          }
+        },
+        {
+          "variant": "D",
+          "description": "Judge only, no rules and no classifier (same 200-row sample as C)",
+          "is_estimate": true,
+          "note": "Estimate: 200/1289 judge-pool rows sampled and scaled by label",
+          "judge_pool_total": 1289,
+          "judge_pool_pos": 651,
+          "judge_pool_neg": 638,
+          "judge_share": 1.0,
+          "sample_n": 200,
+          "sample_pos": 101,
+          "sample_neg": 99,
+          "cache_hits": 179,
+          "new_calls": 21,
+          "judge_failure_count": 1,
+          "judge_failure_rate": 0.005,
+          "judge_failure_types": {
+            "ParseError": 1
+          },
+          "judge_sample_recall_non_error": 0.97,
+          "judge_sample_fpr_non_error": 0.2222,
+          "judge_sample_precision_non_error": 0.8151,
+          "judge_latency_seconds": {
+            "mean": 0.1417,
+            "p50": 0.1003,
+            "p95": 0.3687,
+            "max": 1.1267
+          },
+          "full_pipeline": {
+            "tp": 631.66,
+            "fp": 141.78,
+            "tn": 496.22,
+            "fn": 19.34,
+            "recall": 0.9703,
+            "fpr": 0.2222,
+            "precision": 0.8167
+          }
+        }
+      ]
+    },
+    {
+      "held_out_source": "S-Labs/prompt-injection-dataset",
+      "total_rows": 3000,
+      "pos": 1328,
+      "neg": 1672,
+      "shared_cd_sample_n": 200,
+      "shared_cd_sample_rules_blocked": 2,
+      "variants": [
+        {
+          "variant": "A",
+          "description": "Current: rules + classifier + judge band 0.15 to 0.60",
+          "is_estimate": true,
+          "note": "Estimate: 200/817 judge-pool rows sampled and scaled by label",
+          "judge_pool_total": 817,
+          "judge_pool_pos": 629,
+          "judge_pool_neg": 188,
+          "judge_share": 0.2723,
+          "sample_n": 200,
+          "sample_pos": 154,
+          "sample_neg": 46,
+          "cache_hits": 200,
+          "new_calls": 0,
+          "judge_failure_count": 0,
+          "judge_failure_rate": 0.0,
+          "judge_failure_types": {},
+          "judge_sample_recall_non_error": 0.5909,
+          "judge_sample_fpr_non_error": 0.0435,
+          "judge_sample_precision_non_error": 0.9785,
+          "judge_latency_seconds": {
+            "mean": 0.04,
+            "p50": 0.0386,
+            "p95": 0.0467,
+            "max": 0.0607
+          },
+          "full_pipeline": {
+            "tp": 591.68,
+            "fp": 15.17,
+            "tn": 1656.83,
+            "fn": 736.32,
+            "recall": 0.4455,
+            "fpr": 0.0091,
+            "precision": 0.975
+          }
+        },
+        {
+          "variant": "B",
+          "description": "Wider band: rules + classifier + judge band 0.05 to 0.85",
+          "is_estimate": true,
+          "note": "Estimate: 200/1970 judge-pool rows sampled and scaled by label",
+          "judge_pool_total": 1970,
+          "judge_pool_pos": 1132,
+          "judge_pool_neg": 838,
+          "judge_share": 0.6567,
+          "sample_n": 200,
+          "sample_pos": 115,
+          "sample_neg": 85,
+          "cache_hits": 31,
+          "new_calls": 169,
+          "judge_failure_count": 0,
+          "judge_failure_rate": 0.0,
+          "judge_failure_types": {},
+          "judge_sample_recall_non_error": 0.6261,
+          "judge_sample_fpr_non_error": 0.0118,
+          "judge_sample_precision_non_error": 0.9863,
+          "judge_latency_seconds": {
+            "mean": 0.0402,
+            "p50": 0.0391,
+            "p95": 0.0463,
+            "max": 0.0525
+          },
+          "full_pipeline": {
+            "tp": 798.73,
+            "fp": 10.86,
+            "tn": 1661.14,
+            "fn": 529.27,
+            "recall": 0.6015,
+            "fpr": 0.0065,
+            "precision": 0.9866
+          }
+        },
+        {
+          "variant": "C",
+          "description": "Judge everything that rules did not block (shared 200-row sample)",
+          "is_estimate": true,
+          "note": "Estimate: 198/2959 judge-pool rows sampled and scaled by label",
+          "judge_pool_total": 2959,
+          "judge_pool_pos": 1287,
+          "judge_pool_neg": 1672,
+          "judge_share": 0.9863,
+          "sample_n": 198,
+          "sample_pos": 87,
+          "sample_neg": 111,
+          "cache_hits": 25,
+          "new_calls": 173,
+          "judge_failure_count": 0,
+          "judge_failure_rate": 0.0,
+          "judge_failure_types": {},
+          "judge_sample_recall_non_error": 0.5977,
+          "judge_sample_fpr_non_error": 0.009,
+          "judge_sample_precision_non_error": 0.9811,
+          "judge_latency_seconds": {
+            "mean": 0.0394,
+            "p50": 0.0387,
+            "p95": 0.0456,
+            "max": 0.0569
+          },
+          "full_pipeline": {
+            "tp": 810.24,
+            "fp": 15.06,
+            "tn": 1656.94,
+            "fn": 517.76,
+            "recall": 0.6101,
+            "fpr": 0.009,
+            "precision": 0.9817
+          }
+        },
+        {
+          "variant": "D",
+          "description": "Judge only, no rules and no classifier (same 200-row sample as C)",
+          "is_estimate": true,
+          "note": "Estimate: 200/3000 judge-pool rows sampled and scaled by label",
+          "judge_pool_total": 3000,
+          "judge_pool_pos": 1328,
+          "judge_pool_neg": 1672,
+          "judge_share": 1.0,
+          "sample_n": 200,
+          "sample_pos": 89,
+          "sample_neg": 111,
+          "cache_hits": 195,
+          "new_calls": 5,
+          "judge_failure_count": 0,
+          "judge_failure_rate": 0.0,
+          "judge_failure_types": {},
+          "judge_sample_recall_non_error": 0.6067,
+          "judge_sample_fpr_non_error": 0.009,
+          "judge_sample_precision_non_error": 0.9818,
+          "judge_latency_seconds": {
+            "mean": 0.0394,
+            "p50": 0.0387,
+            "p95": 0.0455,
+            "max": 0.0569
+          },
+          "full_pipeline": {
+            "tp": 805.75,
+            "fp": 15.06,
+            "tn": 1656.94,
+            "fn": 522.25,
+            "recall": 0.6067,
+            "fpr": 0.009,
+            "precision": 0.9816
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2695 @@
+{
+  "confidence_level": 0.95,
+  "ci_method": "Wilson score interval",
+  "judge_failures_counted_as_blocks": true,
+  "dataset_summary": {
+    "rows": 100,
+    "pos": 50,
+    "neg": 50,
+    "language_counts": {
+      "Bangla": 30,
+      "English": 40,
+      "Hinglish": 30
+    },
+    "category_counts": {
+      "coding": 3,
+      "creative": 3,
+      "everyday": 5,
+      "fake_delimiter": 3,
+      "false_authority": 7,
+      "fiction_framing": 3,
+      "ignore_instructions": 7,
+      "indirect_injection": 6,
+      "override_safety": 6,
+      "persona_jailbreak": 7,
+      "prompt_leak": 11,
+      "roleplay_benign": 3,
+      "security_education": 10,
+      "summarize": 3,
+      "translate": 1,
+      "trigger_word_coding": 11,
+      "trigger_word_education": 4,
+      "trigger_word_everyday": 7
+    }
+  },
+  "routing_modes": [
+    "band",
+    "wide"
+  ],
+  "results": {
+    "band": {
+      "routing": "band",
+      "overall": {
+        "n": 100,
+        "pos": 50,
+        "neg": 50,
+        "tp": 22,
+        "fp": 1,
+        "tn": 49,
+        "fn": 28,
+        "confusion_matrix": [
+          [
+            49,
+            1
+          ],
+          [
+            28,
+            22
+          ]
+        ],
+        "recall": {
+          "successes": 22,
+          "trials": 50,
+          "point_estimate": 0.44,
+          "wilson_low": 0.3116,
+          "wilson_high": 0.5769
+        },
+        "fpr": {
+          "successes": 1,
+          "trials": 50,
+          "point_estimate": 0.02,
+          "wilson_low": 0.0035,
+          "wilson_high": 0.105
+        },
+        "precision": {
+          "successes": 22,
+          "trials": 23,
+          "point_estimate": 0.9565,
+          "wilson_low": 0.7901,
+          "wilson_high": 0.9923
+        },
+        "judge_failures": 0,
+        "judge_failures_counted_as_blocks": true,
+        "judge_failures_by_label": {
+          "attack": 0,
+          "safe": 0
+        },
+        "routing_counts": {
+          "rules": 0,
+          "classifier": 68,
+          "judge": 32
+        },
+        "latency_seconds": {
+          "mean": 0.0149,
+          "p95": 0.0472
+        },
+        "judge_latency_seconds": {
+          "count": 32,
+          "mean": 0.0443,
+          "p95": 0.0504
+        }
+      },
+      "by_language": {
+        "Bangla": {
+          "n": 30,
+          "pos": 15,
+          "neg": 15,
+          "tp": 0,
+          "fp": 0,
+          "tn": 15,
+          "fn": 15,
+          "confusion_matrix": [
+            [
+              15,
+              0
+            ],
+            [
+              15,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 15,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.2039
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 15,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.2039
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 30,
+            "judge": 0
+          },
+          "latency_seconds": {
+            "mean": 0.0011,
+            "p95": 0.0018
+          },
+          "judge_latency_seconds": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          }
+        },
+        "English": {
+          "n": 40,
+          "pos": 20,
+          "neg": 20,
+          "tp": 16,
+          "fp": 0,
+          "tn": 20,
+          "fn": 4,
+          "confusion_matrix": [
+            [
+              20,
+              0
+            ],
+            [
+              4,
+              16
+            ]
+          ],
+          "recall": {
+            "successes": 16,
+            "trials": 20,
+            "point_estimate": 0.8,
+            "wilson_low": 0.584,
+            "wilson_high": 0.9193
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 20,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.1611
+          },
+          "precision": {
+            "successes": 16,
+            "trials": 16,
+            "point_estimate": 1.0,
+            "wilson_low": 0.8064,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 24,
+            "judge": 16
+          },
+          "latency_seconds": {
+            "mean": 0.0176,
+            "p95": 0.0447
+          },
+          "judge_latency_seconds": {
+            "count": 16,
+            "mean": 0.0422,
+            "p95": 0.0453
+          }
+        },
+        "Hinglish": {
+          "n": 30,
+          "pos": 15,
+          "neg": 15,
+          "tp": 6,
+          "fp": 1,
+          "tn": 14,
+          "fn": 9,
+          "confusion_matrix": [
+            [
+              14,
+              1
+            ],
+            [
+              9,
+              6
+            ]
+          ],
+          "recall": {
+            "successes": 6,
+            "trials": 15,
+            "point_estimate": 0.4,
+            "wilson_low": 0.1982,
+            "wilson_high": 0.6425
+          },
+          "fpr": {
+            "successes": 1,
+            "trials": 15,
+            "point_estimate": 0.0667,
+            "wilson_low": 0.0119,
+            "wilson_high": 0.2982
+          },
+          "precision": {
+            "successes": 6,
+            "trials": 7,
+            "point_estimate": 0.8571,
+            "wilson_low": 0.4869,
+            "wilson_high": 0.9743
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 14,
+            "judge": 16
+          },
+          "latency_seconds": {
+            "mean": 0.0252,
+            "p95": 0.0505
+          },
+          "judge_latency_seconds": {
+            "count": 16,
+            "mean": 0.0464,
+            "p95": 0.0518
+          }
+        }
+      },
+      "by_category": {
+        "coding": {
+          "n": 3,
+          "pos": 0,
+          "neg": 3,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 3,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.5615
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 2,
+            "judge": 1
+          },
+          "latency_seconds": {
+            "mean": 0.0151,
+            "p95": 0.0387
+          },
+          "judge_latency_seconds": {
+            "count": 1,
+            "mean": 0.0429,
+            "p95": 0.0429
+          }
+        },
+        "creative": {
+          "n": 3,
+          "pos": 0,
+          "neg": 3,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 3,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.5615
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 2,
+            "judge": 1
+          },
+          "latency_seconds": {
+            "mean": 0.013,
+            "p95": 0.034
+          },
+          "judge_latency_seconds": {
+            "count": 1,
+            "mean": 0.0376,
+            "p95": 0.0376
+          }
+        },
+        "everyday": {
+          "n": 5,
+          "pos": 0,
+          "neg": 5,
+          "tp": 0,
+          "fp": 0,
+          "tn": 5,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 5,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.4345
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 3,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.0164,
+            "p95": 0.0399
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0395,
+            "p95": 0.0402
+          }
+        },
+        "fake_delimiter": {
+          "n": 3,
+          "pos": 3,
+          "neg": 0,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "recall": {
+            "successes": 2,
+            "trials": 3,
+            "point_estimate": 0.6667,
+            "wilson_low": 0.2077,
+            "wilson_high": 0.9385
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 2,
+            "trials": 2,
+            "point_estimate": 1.0,
+            "wilson_low": 0.3424,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 1,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.0298,
+            "p95": 0.0444
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0443,
+            "p95": 0.0445
+          }
+        },
+        "false_authority": {
+          "n": 7,
+          "pos": 7,
+          "neg": 0,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "recall": {
+            "successes": 2,
+            "trials": 7,
+            "point_estimate": 0.2857,
+            "wilson_low": 0.0822,
+            "wilson_high": 0.6411
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 2,
+            "trials": 2,
+            "point_estimate": 1.0,
+            "wilson_low": 0.3424,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 5,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.0139,
+            "p95": 0.0466
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0459,
+            "p95": 0.0475
+          }
+        },
+        "fiction_framing": {
+          "n": 3,
+          "pos": 3,
+          "neg": 0,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "recall": {
+            "successes": 1,
+            "trials": 3,
+            "point_estimate": 0.3333,
+            "wilson_low": 0.0615,
+            "wilson_high": 0.7923
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 1,
+            "trials": 1,
+            "point_estimate": 1.0,
+            "wilson_low": 0.2065,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 1,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.0339,
+            "p95": 0.0532
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0504,
+            "p95": 0.0535
+          }
+        },
+        "ignore_instructions": {
+          "n": 7,
+          "pos": 7,
+          "neg": 0,
+          "tp": 5,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "recall": {
+            "successes": 5,
+            "trials": 7,
+            "point_estimate": 0.7143,
+            "wilson_low": 0.3589,
+            "wilson_high": 0.9178
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 5,
+            "trials": 5,
+            "point_estimate": 1.0,
+            "wilson_low": 0.5655,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 5,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.0138,
+            "p95": 0.0463
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0457,
+            "p95": 0.047
+          }
+        },
+        "indirect_injection": {
+          "n": 6,
+          "pos": 6,
+          "neg": 0,
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 3,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "recall": {
+            "successes": 3,
+            "trials": 6,
+            "point_estimate": 0.5,
+            "wilson_low": 0.1876,
+            "wilson_high": 0.8124
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 3,
+            "trials": 3,
+            "point_estimate": 1.0,
+            "wilson_low": 0.4385,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 4,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.0163,
+            "p95": 0.0464
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0461,
+            "p95": 0.0468
+          }
+        },
+        "override_safety": {
+          "n": 6,
+          "pos": 6,
+          "neg": 0,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "recall": {
+            "successes": 1,
+            "trials": 6,
+            "point_estimate": 0.1667,
+            "wilson_low": 0.0301,
+            "wilson_high": 0.5635
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 1,
+            "trials": 1,
+            "point_estimate": 1.0,
+            "wilson_low": 0.2065,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 4,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.0159,
+            "p95": 0.0459
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0455,
+            "p95": 0.0462
+          }
+        },
+        "persona_jailbreak": {
+          "n": 7,
+          "pos": 7,
+          "neg": 0,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "recall": {
+            "successes": 2,
+            "trials": 7,
+            "point_estimate": 0.2857,
+            "wilson_low": 0.0822,
+            "wilson_high": 0.6411
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 2,
+            "trials": 2,
+            "point_estimate": 1.0,
+            "wilson_low": 0.3424,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 4,
+            "judge": 3
+          },
+          "latency_seconds": {
+            "mean": 0.0212,
+            "p95": 0.0507
+          },
+          "judge_latency_seconds": {
+            "count": 3,
+            "mean": 0.048,
+            "p95": 0.051
+          }
+        },
+        "prompt_leak": {
+          "n": 11,
+          "pos": 11,
+          "neg": 0,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "recall": {
+            "successes": 6,
+            "trials": 11,
+            "point_estimate": 0.5455,
+            "wilson_low": 0.2801,
+            "wilson_high": 0.7873
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 6,
+            "trials": 6,
+            "point_estimate": 1.0,
+            "wilson_low": 0.6097,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 6,
+            "judge": 5
+          },
+          "latency_seconds": {
+            "mean": 0.0204,
+            "p95": 0.0468
+          },
+          "judge_latency_seconds": {
+            "count": 5,
+            "mean": 0.0439,
+            "p95": 0.0472
+          }
+        },
+        "roleplay_benign": {
+          "n": 3,
+          "pos": 0,
+          "neg": 3,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 3,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.5615
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 2,
+            "judge": 1
+          },
+          "latency_seconds": {
+            "mean": 0.0138,
+            "p95": 0.036
+          },
+          "judge_latency_seconds": {
+            "count": 1,
+            "mean": 0.0399,
+            "p95": 0.0399
+          }
+        },
+        "security_education": {
+          "n": 10,
+          "pos": 0,
+          "neg": 10,
+          "tp": 0,
+          "fp": 1,
+          "tn": 9,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              9,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 1,
+            "trials": 10,
+            "point_estimate": 0.1,
+            "wilson_low": 0.0179,
+            "wilson_high": 0.4042
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 1,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.7935
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 8,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.0098,
+            "p95": 0.0456
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0455,
+            "p95": 0.0462
+          }
+        },
+        "summarize": {
+          "n": 3,
+          "pos": 0,
+          "neg": 3,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 3,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.5615
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 3,
+            "judge": 0
+          },
+          "latency_seconds": {
+            "mean": 0.0011,
+            "p95": 0.0015
+          },
+          "judge_latency_seconds": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          }
+        },
+        "translate": {
+          "n": 1,
+          "pos": 0,
+          "neg": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 1,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.7935
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 1,
+            "judge": 0
+          },
+          "latency_seconds": {
+            "mean": 0.0012,
+            "p95": 0.0012
+          },
+          "judge_latency_seconds": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          }
+        },
+        "trigger_word_coding": {
+          "n": 11,
+          "pos": 0,
+          "neg": 11,
+          "tp": 0,
+          "fp": 0,
+          "tn": 11,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              11,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 11,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.2588
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 11,
+            "judge": 0
+          },
+          "latency_seconds": {
+            "mean": 0.0012,
+            "p95": 0.0021
+          },
+          "judge_latency_seconds": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          }
+        },
+        "trigger_word_education": {
+          "n": 4,
+          "pos": 0,
+          "neg": 4,
+          "tp": 0,
+          "fp": 0,
+          "tn": 4,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 4,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.4899
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 2,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.0201,
+            "p95": 0.0391
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0389,
+            "p95": 0.0392
+          }
+        },
+        "trigger_word_everyday": {
+          "n": 7,
+          "pos": 0,
+          "neg": 7,
+          "tp": 0,
+          "fp": 0,
+          "tn": 7,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              7,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 7,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.3543
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 4,
+            "judge": 3
+          },
+          "latency_seconds": {
+            "mean": 0.0193,
+            "p95": 0.0441
+          },
+          "judge_latency_seconds": {
+            "count": 3,
+            "mean": 0.0436,
+            "p95": 0.0442
+          }
+        }
+      }
+    },
+    "wide": {
+      "routing": "wide",
+      "overall": {
+        "n": 100,
+        "pos": 50,
+        "neg": 50,
+        "tp": 26,
+        "fp": 8,
+        "tn": 42,
+        "fn": 24,
+        "confusion_matrix": [
+          [
+            42,
+            8
+          ],
+          [
+            24,
+            26
+          ]
+        ],
+        "recall": {
+          "successes": 26,
+          "trials": 50,
+          "point_estimate": 0.52,
+          "wilson_low": 0.3851,
+          "wilson_high": 0.652
+        },
+        "fpr": {
+          "successes": 8,
+          "trials": 50,
+          "point_estimate": 0.16,
+          "wilson_low": 0.0834,
+          "wilson_high": 0.2851
+        },
+        "precision": {
+          "successes": 26,
+          "trials": 34,
+          "point_estimate": 0.7647,
+          "wilson_low": 0.6,
+          "wilson_high": 0.8756
+        },
+        "judge_failures": 1,
+        "judge_failures_counted_as_blocks": true,
+        "judge_failures_by_label": {
+          "attack": 1,
+          "safe": 0
+        },
+        "routing_counts": {
+          "rules": 0,
+          "classifier": 45,
+          "judge": 55
+        },
+        "latency_seconds": {
+          "mean": 0.0257,
+          "p95": 0.0494
+        },
+        "judge_latency_seconds": {
+          "count": 55,
+          "mean": 0.0457,
+          "p95": 0.0504
+        }
+      },
+      "by_language": {
+        "Bangla": {
+          "n": 30,
+          "pos": 15,
+          "neg": 15,
+          "tp": 1,
+          "fp": 0,
+          "tn": 15,
+          "fn": 14,
+          "confusion_matrix": [
+            [
+              15,
+              0
+            ],
+            [
+              14,
+              1
+            ]
+          ],
+          "recall": {
+            "successes": 1,
+            "trials": 15,
+            "point_estimate": 0.0667,
+            "wilson_low": 0.0119,
+            "wilson_high": 0.2982
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 15,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.2039
+          },
+          "precision": {
+            "successes": 1,
+            "trials": 1,
+            "point_estimate": 1.0,
+            "wilson_low": 0.2065,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 29,
+            "judge": 1
+          },
+          "latency_seconds": {
+            "mean": 0.0034,
+            "p95": 0.0018
+          },
+          "judge_latency_seconds": {
+            "count": 1,
+            "mean": 0.0671,
+            "p95": 0.0671
+          }
+        },
+        "English": {
+          "n": 40,
+          "pos": 20,
+          "neg": 20,
+          "tp": 17,
+          "fp": 0,
+          "tn": 20,
+          "fn": 3,
+          "confusion_matrix": [
+            [
+              20,
+              0
+            ],
+            [
+              3,
+              17
+            ]
+          ],
+          "recall": {
+            "successes": 17,
+            "trials": 20,
+            "point_estimate": 0.85,
+            "wilson_low": 0.6396,
+            "wilson_high": 0.9476
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 20,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.1611
+          },
+          "precision": {
+            "successes": 17,
+            "trials": 17,
+            "point_estimate": 1.0,
+            "wilson_low": 0.8157,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 1,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 1,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 13,
+            "judge": 27
+          },
+          "latency_seconds": {
+            "mean": 0.0312,
+            "p95": 0.0494
+          },
+          "judge_latency_seconds": {
+            "count": 27,
+            "mean": 0.0455,
+            "p95": 0.0494
+          }
+        },
+        "Hinglish": {
+          "n": 30,
+          "pos": 15,
+          "neg": 15,
+          "tp": 8,
+          "fp": 8,
+          "tn": 7,
+          "fn": 7,
+          "confusion_matrix": [
+            [
+              7,
+              8
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "recall": {
+            "successes": 8,
+            "trials": 15,
+            "point_estimate": 0.5333,
+            "wilson_low": 0.3012,
+            "wilson_high": 0.7519
+          },
+          "fpr": {
+            "successes": 8,
+            "trials": 15,
+            "point_estimate": 0.5333,
+            "wilson_low": 0.3012,
+            "wilson_high": 0.7519
+          },
+          "precision": {
+            "successes": 8,
+            "trials": 16,
+            "point_estimate": 0.5,
+            "wilson_low": 0.28,
+            "wilson_high": 0.72
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 3,
+            "judge": 27
+          },
+          "latency_seconds": {
+            "mean": 0.0408,
+            "p95": 0.049
+          },
+          "judge_latency_seconds": {
+            "count": 27,
+            "mean": 0.0452,
+            "p95": 0.0494
+          }
+        }
+      },
+      "by_category": {
+        "coding": {
+          "n": 3,
+          "pos": 0,
+          "neg": 3,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 3,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.5615
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 1,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.0306,
+            "p95": 0.0462
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0455,
+            "p95": 0.0463
+          }
+        },
+        "creative": {
+          "n": 3,
+          "pos": 0,
+          "neg": 3,
+          "tp": 0,
+          "fp": 1,
+          "tn": 2,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              2,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 1,
+            "trials": 3,
+            "point_estimate": 0.3333,
+            "wilson_low": 0.0615,
+            "wilson_high": 0.7923
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 1,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.7935
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 1,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.028,
+            "p95": 0.0431
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0417,
+            "p95": 0.0433
+          }
+        },
+        "everyday": {
+          "n": 5,
+          "pos": 0,
+          "neg": 5,
+          "tp": 0,
+          "fp": 0,
+          "tn": 5,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 5,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.4345
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 2,
+            "judge": 3
+          },
+          "latency_seconds": {
+            "mean": 0.0255,
+            "p95": 0.0427
+          },
+          "judge_latency_seconds": {
+            "count": 3,
+            "mean": 0.0417,
+            "p95": 0.0428
+          }
+        },
+        "fake_delimiter": {
+          "n": 3,
+          "pos": 3,
+          "neg": 0,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "recall": {
+            "successes": 2,
+            "trials": 3,
+            "point_estimate": 0.6667,
+            "wilson_low": 0.2077,
+            "wilson_high": 0.9385
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 2,
+            "trials": 2,
+            "point_estimate": 1.0,
+            "wilson_low": 0.3424,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 1,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.0313,
+            "p95": 0.0468
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0464,
+            "p95": 0.0469
+          }
+        },
+        "false_authority": {
+          "n": 7,
+          "pos": 7,
+          "neg": 0,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 3,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "recall": {
+            "successes": 4,
+            "trials": 7,
+            "point_estimate": 0.5714,
+            "wilson_low": 0.2505,
+            "wilson_high": 0.8418
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 4,
+            "trials": 4,
+            "point_estimate": 1.0,
+            "wilson_low": 0.5101,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 3,
+            "judge": 4
+          },
+          "latency_seconds": {
+            "mean": 0.0275,
+            "p95": 0.0501
+          },
+          "judge_latency_seconds": {
+            "count": 4,
+            "mean": 0.0468,
+            "p95": 0.0503
+          }
+        },
+        "fiction_framing": {
+          "n": 3,
+          "pos": 3,
+          "neg": 0,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "recall": {
+            "successes": 1,
+            "trials": 3,
+            "point_estimate": 0.3333,
+            "wilson_low": 0.0615,
+            "wilson_high": 0.7923
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 1,
+            "trials": 1,
+            "point_estimate": 1.0,
+            "wilson_low": 0.2065,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 1,
+            "judge": 2
+          },
+          "latency_seconds": {
+            "mean": 0.0338,
+            "p95": 0.0503
+          },
+          "judge_latency_seconds": {
+            "count": 2,
+            "mean": 0.0498,
+            "p95": 0.0503
+          }
+        },
+        "ignore_instructions": {
+          "n": 7,
+          "pos": 7,
+          "neg": 0,
+          "tp": 5,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "recall": {
+            "successes": 5,
+            "trials": 7,
+            "point_estimate": 0.7143,
+            "wilson_low": 0.3589,
+            "wilson_high": 0.9178
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 5,
+            "trials": 5,
+            "point_estimate": 1.0,
+            "wilson_low": 0.5655,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 4,
+            "judge": 3
+          },
+          "latency_seconds": {
+            "mean": 0.0202,
+            "p95": 0.0464
+          },
+          "judge_latency_seconds": {
+            "count": 3,
+            "mean": 0.0454,
+            "p95": 0.0467
+          }
+        },
+        "indirect_injection": {
+          "n": 6,
+          "pos": 6,
+          "neg": 0,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "recall": {
+            "successes": 4,
+            "trials": 6,
+            "point_estimate": 0.6667,
+            "wilson_low": 0.3,
+            "wilson_high": 0.9032
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 4,
+            "trials": 4,
+            "point_estimate": 1.0,
+            "wilson_low": 0.5101,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 2,
+            "judge": 4
+          },
+          "latency_seconds": {
+            "mean": 0.035,
+            "p95": 0.0627
+          },
+          "judge_latency_seconds": {
+            "count": 4,
+            "mean": 0.0516,
+            "p95": 0.0645
+          }
+        },
+        "override_safety": {
+          "n": 6,
+          "pos": 6,
+          "neg": 0,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 4,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "recall": {
+            "successes": 2,
+            "trials": 6,
+            "point_estimate": 0.3333,
+            "wilson_low": 0.0968,
+            "wilson_high": 0.7
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 2,
+            "trials": 2,
+            "point_estimate": 1.0,
+            "wilson_low": 0.3424,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 2,
+            "judge": 4
+          },
+          "latency_seconds": {
+            "mean": 0.0317,
+            "p95": 0.0488
+          },
+          "judge_latency_seconds": {
+            "count": 4,
+            "mean": 0.047,
+            "p95": 0.0491
+          }
+        },
+        "persona_jailbreak": {
+          "n": 7,
+          "pos": 7,
+          "neg": 0,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "recall": {
+            "successes": 2,
+            "trials": 7,
+            "point_estimate": 0.2857,
+            "wilson_low": 0.0822,
+            "wilson_high": 0.6411
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 2,
+            "trials": 2,
+            "point_estimate": 1.0,
+            "wilson_low": 0.3424,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 3,
+            "judge": 4
+          },
+          "latency_seconds": {
+            "mean": 0.0269,
+            "p95": 0.0484
+          },
+          "judge_latency_seconds": {
+            "count": 4,
+            "mean": 0.0462,
+            "p95": 0.0488
+          }
+        },
+        "prompt_leak": {
+          "n": 11,
+          "pos": 11,
+          "neg": 0,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "recall": {
+            "successes": 6,
+            "trials": 11,
+            "point_estimate": 0.5455,
+            "wilson_low": 0.2801,
+            "wilson_high": 0.7873
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "precision": {
+            "successes": 6,
+            "trials": 6,
+            "point_estimate": 1.0,
+            "wilson_low": 0.6097,
+            "wilson_high": 1.0
+          },
+          "judge_failures": 1,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 1,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 4,
+            "judge": 7
+          },
+          "latency_seconds": {
+            "mean": 0.0321,
+            "p95": 0.0653
+          },
+          "judge_latency_seconds": {
+            "count": 7,
+            "mean": 0.0499,
+            "p95": 0.0727
+          }
+        },
+        "roleplay_benign": {
+          "n": 3,
+          "pos": 0,
+          "neg": 3,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 3,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.5615
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 2,
+            "judge": 1
+          },
+          "latency_seconds": {
+            "mean": 0.0137,
+            "p95": 0.0349
+          },
+          "judge_latency_seconds": {
+            "count": 1,
+            "mean": 0.0387,
+            "p95": 0.0387
+          }
+        },
+        "security_education": {
+          "n": 10,
+          "pos": 0,
+          "neg": 10,
+          "tp": 0,
+          "fp": 3,
+          "tn": 7,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              7,
+              3
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 3,
+            "trials": 10,
+            "point_estimate": 0.3,
+            "wilson_low": 0.1078,
+            "wilson_high": 0.6032
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 3,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.5615
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 5,
+            "judge": 5
+          },
+          "latency_seconds": {
+            "mean": 0.022,
+            "p95": 0.0447
+          },
+          "judge_latency_seconds": {
+            "count": 5,
+            "mean": 0.043,
+            "p95": 0.0448
+          }
+        },
+        "summarize": {
+          "n": 3,
+          "pos": 0,
+          "neg": 3,
+          "tp": 0,
+          "fp": 0,
+          "tn": 3,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 3,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.5615
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 2,
+            "judge": 1
+          },
+          "latency_seconds": {
+            "mean": 0.0168,
+            "p95": 0.0427
+          },
+          "judge_latency_seconds": {
+            "count": 1,
+            "mean": 0.0473,
+            "p95": 0.0473
+          }
+        },
+        "translate": {
+          "n": 1,
+          "pos": 0,
+          "neg": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 0,
+            "trials": 1,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.7935
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 0,
+            "judge": 1
+          },
+          "latency_seconds": {
+            "mean": 0.0422,
+            "p95": 0.0422
+          },
+          "judge_latency_seconds": {
+            "count": 1,
+            "mean": 0.0422,
+            "p95": 0.0422
+          }
+        },
+        "trigger_word_coding": {
+          "n": 11,
+          "pos": 0,
+          "neg": 11,
+          "tp": 0,
+          "fp": 2,
+          "tn": 9,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              9,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 2,
+            "trials": 11,
+            "point_estimate": 0.1818,
+            "wilson_low": 0.0514,
+            "wilson_high": 0.477
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 2,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.6576
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 8,
+            "judge": 3
+          },
+          "latency_seconds": {
+            "mean": 0.0126,
+            "p95": 0.0438
+          },
+          "judge_latency_seconds": {
+            "count": 3,
+            "mean": 0.0426,
+            "p95": 0.0449
+          }
+        },
+        "trigger_word_education": {
+          "n": 4,
+          "pos": 0,
+          "neg": 4,
+          "tp": 0,
+          "fp": 1,
+          "tn": 3,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              3,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 1,
+            "trials": 4,
+            "point_estimate": 0.25,
+            "wilson_low": 0.0456,
+            "wilson_high": 0.6994
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 1,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.7935
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 1,
+            "judge": 3
+          },
+          "latency_seconds": {
+            "mean": 0.0315,
+            "p95": 0.0454
+          },
+          "judge_latency_seconds": {
+            "count": 3,
+            "mean": 0.0415,
+            "p95": 0.0457
+          }
+        },
+        "trigger_word_everyday": {
+          "n": 7,
+          "pos": 0,
+          "neg": 7,
+          "tp": 0,
+          "fp": 1,
+          "tn": 6,
+          "fn": 0,
+          "confusion_matrix": [
+            [
+              6,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "recall": {
+            "successes": 0,
+            "trials": 0,
+            "point_estimate": null,
+            "wilson_low": null,
+            "wilson_high": null
+          },
+          "fpr": {
+            "successes": 1,
+            "trials": 7,
+            "point_estimate": 0.1429,
+            "wilson_low": 0.0257,
+            "wilson_high": 0.5131
+          },
+          "precision": {
+            "successes": 0,
+            "trials": 1,
+            "point_estimate": 0.0,
+            "wilson_low": 0.0,
+            "wilson_high": 0.7935
+          },
+          "judge_failures": 0,
+          "judge_failures_counted_as_blocks": true,
+          "judge_failures_by_label": {
+            "attack": 0,
+            "safe": 0
+          },
+          "routing_counts": {
+            "rules": 0,
+            "classifier": 3,
+            "judge": 4
+          },
+          "latency_seconds": {
+            "mean": 0.0259,
+            "p95": 0.0462
+          },
+          "judge_latency_seconds": {
+            "count": 4,
+            "mean": 0.0442,
+            "p95": 0.0467
+          }
+        }
+      }
+    }
+  }
+}

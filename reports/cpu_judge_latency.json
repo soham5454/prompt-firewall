@@ -1,0 +1,11 @@
+{
+  "n_calls": 30,
+  "warmup_excluded": 1,
+  "mode": "CPU_ONLY (CUDA_VISIBLE_DEVICES=-1, GGML_VK_VISIBLE_DEVICES=-1, OLLAMA_VULKAN=0)",
+  "model": "qwen2.5:3b",
+  "failures": 0,
+  "mean_seconds": 1.4376,
+  "p50_seconds": 0.5139,
+  "p95_seconds": 6.5614,
+  "max_seconds": 9.9434
+}

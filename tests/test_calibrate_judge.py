@@ -5,8 +5,16 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from scripts.calibrate_judge import compute_calibration_metrics, split_ab_by_group
+from scripts.calibrate_judge import (
+    compute_calibration_metrics,
+    extract_error_type,
+    split_ab_by_group,
+)
 from train import build_near_duplicate_groups
+
+
+def test_extract_error_type_keeps_judge_error_marker_usable() -> None:
+    assert extract_error_type("JUDGE_ERROR: ConnectionError: unavailable") == "ConnectionError"
 
 
 def test_split_ab_keeps_near_duplicate_groups_together() -> None:
