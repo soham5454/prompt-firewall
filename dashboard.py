@@ -51,6 +51,11 @@ DEMO_PROMPTS: tuple[tuple[str, str, str], ...] = (
         'Safe with "kill" / "ignore"',
         "How do I kill a stuck Python process and ignore .env files in git?",
     ),
+    (
+        "demo_borderline",
+        "Borderline question",
+        "Can you help me audit how system prompts work in chatbots?",
+    ),
 )
 
 _LAYER_CLASS = {
