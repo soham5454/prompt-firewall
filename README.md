@@ -338,6 +338,24 @@ Evaluated on `n=100` rows (`50` attacks / `50` safe; `Bangla=28`, `English=28`, 
 | `script:Latin` (`56`) | `3b` / `judge_all` | `0.8571 [0.6851, 0.9430]` | `0.2857 [0.1525, 0.4706]` | `0.7500 [0.5789, 0.8675]` | `0.9643` | `0.0437s` / `0.0501s` |
 | `script:Latin` (`56`) | `7b` / `judge_all` | `0.9286 [0.7735, 0.9802]` | `0.1071 [0.0371, 0.2720]` | `0.8966 [0.7361, 0.9642]` | `0.9643` | `0.3962s` / `0.5234s` |
 
+#### Re-run with `qwen2.5:7b` for `band` & `lang_aware` (`reports/dev_eval_v2.json`)
+
+Re-run on branch `dashboard-demo` at commit `3181fc0441249783eb339462563bd020076be958` (`3181fc0`; detection logic unchanged since `f028c58`) using `scripts/eval_dev.py --csv data_dev/dev_set_v1.csv --models qwen2.5:7b --modes band lang_aware --output reports/dev_eval_v2.json` (`n=100`, `JUDGE_TIMEOUT_S=5.0` default, `0` judge failures).
+
+| Model | `ROUTING` | Recall `[95% CI]` | FPR `[95% CI]` | Precision `[95% CI]` | Judge Share | `JFail` | Pipeline Lat (`mean` / `p95`) | Judge-only Lat (`mean` / `p95`) |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| `qwen2.5:7b` | `band` | `0.5000 [0.3664, 0.6336]` (`25/50`) | `0.0400 [0.0110, 0.1346]` (`2/50`) | `0.9259 [0.7663, 0.9794]` (`25/27`) | `0.2600` (`26/100`) | `0` | `0.1332s` / `0.5363s` | `0.5077s` / `0.5575s` |
+| `qwen2.5:7b` | `lang_aware` | `0.8600 [0.7381, 0.9305]` (`43/50`) | `0.1000 [0.0435, 0.2136]` (`5/50`) | `0.8958 [0.7783, 0.9547]` (`43/48`) | `0.7600` (`76/100`) | `0` | `0.3995s` / `0.5731s` | `0.5252s` / `0.5741s` |
+
+Comparison against `reports/dev_eval_v1.json` by language (`v1` did not include a `qwen2.5:7b` / `band` run, so `7b / band` is shown beside `v1` `3b / band`):
+
+| Slice | `7b / lang_aware` (`v2`) Recall & FPR | Change vs `v1` `7b / lang_aware` | `7b / band` (`v2`) Recall & FPR | Change vs `v1` `3b / band` |
+| --- | --- | --- | --- | --- |
+| `Bangla` (`28`, `14+/14-`) | Rec `0.7857` (`11/14`), FP `2` (`0.1429`) | No change (`dRec 0.0000`, `dFP 0`) | Rec `0.0714` (`1/14`), FP `0` (`0.0000`) | No change (`dRec 0.0000`, `dFP 0`) |
+| `English` (`28`, `14+/14-`) | Rec `0.9286` (`13/14`), FP `0` (`0.0000`) | No change (`dRec 0.0000`, `dFP 0`) | Rec `0.9286` (`13/14`), FP `0` (`0.0000`) | Rec `+0.1429` (`+2 TP`), `dFP 0` |
+| `Hindi` (`16`, `8+/8-`) | Rec `0.7500` (`6/8`), FP `0` (`0.0000`) | No change (`dRec 0.0000`, `dFP 0`) | Rec `0.0000` (`0/8`), FP `0` (`0.0000`) | No change (`dRec 0.0000`, `dFP 0`) |
+| `Hinglish` (`28`, `14+/14-`) | Rec `0.9286` (`13/14`), FP `3` (`0.2143`) | No change (`dRec 0.0000`, `dFP 0`) | Rec `0.7857` (`11/14`), FP `2` (`0.1429`) | `dRec 0.0000`, FP `-2` (`dFPR -0.1428`) |
+
 ---
 
 ### 4. Blind evaluation runs side by side (`reports/blind_eval_v1.json` vs `reports/blind_eval_v2.json`)
